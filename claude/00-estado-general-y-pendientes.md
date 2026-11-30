@@ -29,6 +29,113 @@
 
 ## Resumen de corridas
 
+### 2026-11-30 — 3 notas nuevas + 2 ampliaciones + enlazado interno
+
+Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
+31/10 a 29/11/2026, limit 210 de 379 rutas; la acción figura como "write" y se
+ejecuta con execute_zapier_write_action, pero sólo lee). Blog en el top 210:
+metodos-de-coccion 819, salsas-madre 333, cuanto-gana-panadero-AR 232,
+diferencias 195, cuanto-cuesta-AR 177, que-estudiar-chef 174, mise-en-place 165,
+cortes-de-verduras 164, fondos 157, cuanto-gana-chef-AR 150, barista-AR 149,
+calcular-costo 137, pastelero-AR 115, bartender-AR 105, mozo-AR 104, cremas 92,
+brigada 82, emulsiones 82, merengues 79, bogota 77. Evento blog_cta_click: 50 en
+30 días (whatsapp_click 3.360, generate_lead 424). Fichas: /ar/ 11.565, home
+4.072, /py/ 1.596, /cl/ 376, /co/ 251, /br/ 182, /bo/ 157; chef-internacional AR
+814, barista AR 496, abc-chef AR 456, pastelero-int AR 400, abc-panadero AR 167;
+/py/ciudad-del-este.html 82; /bo/programas/barista.html 28, pastelero BO 10.
+Datos guardados en el scratchpad de la sesión (ga4_2026-11-30.txt), no en el repo.
+
+Nota sobre la consigna: `cuanto-cuesta-estudiar-gastronomia-argentina` ya tiene
+2.647 palabras (177 vistas/30 días) desde la ampliación del 2026-09-07, por eso
+se ampliaron dos notas cortas con intención "qué se aprende / dónde estudiar" y
+ficha con tráfico: `que-se-aprende-curso-barista` (389 palabras; la ficha de
+Barista AR es la segunda más vista del sitio, 496) y
+`donde-estudiar-gastronomia-ciudad-del-este` (429; la ficha de la filial tiene
+82 vistas). Brasil sigue en portugués con filiales "em breve": no se escribió
+nota BR. País de la semana: Bolivia (14 fichas, ahora 12 notas). Chile y
+Uruguay sin fichas: nada.
+
+Publicado (cuerpo real dentro de `<article class="prose">`, sin TOC, autor,
+fuentes ni related; generador propio con BlogPosting + BreadcrumbList + FAQPage):
+- `blog/pastelero-internacional-bolivia-que-se-aprende/` — 3.127 palabras,
+  es-BO (tz −04:00), CTA `/bo/programas/pastelero.html` +
+  `master-pasteleria.html` + `/bo/#contacto`. Foto `pasteleria-torta-armado-01`.
+  Ficha BO (1 año, 5 h semanales, 9 materias, Profesional Pastelero, título
+  privado + certificación universitaria, incluye uniforme/manuales/recetarios/
+  materias primas, sede La Paz Av. Busch 1774); tabla de materias y de
+  técnicas con enlaces a las 7 guías de pastelería; altura 3.600 m con Colorado
+  State Extension; R.M. 350/2023 para distinguir del Técnico Superior; mercado:
+  64 kg harina/hab y 80 % pan (El Deber, ene. 2025), Anapo 92.010 t vs 850.000
+  (11 %), INE 197.931 t harina ene–ago 2026, pan de batalla Bs 0,80 (acuerdo
+  26/10/2026) vs costo Bs 1,35 (10/09/2026), Emapa Bs 290–310 (25/11/2026),
+  D.S. 5516 Bs 3.300, Infocal SCZ Bs 3.300–3.600, Paylab 2.566–5.165 marcado
+  como privado, INE Bs 5.058/2.979, 97.555 negocios y 145.208 empleos; tabla
+  comparativa de 5 programas BO; 8 FAQ, 19 fuentes.
+- `blog/cuanto-gana-pizzero-argentina/` — 3.682 palabras, es-AR, CTA
+  `/ar/programas/abc-chef.html` (materia Panes, pizzas y empanadas) +
+  `abc-panadero.html` + `/ar/#contacto` (AR no tiene ficha de pizzero; la de PY
+  `maestro-pizzero.html` se enlaza en el texto). Foto `pizza-artesanal-01`.
+  Tres convenios: CCT 24/88 oct. 2026 (maestro $2.231.026, segundo/hornero
+  $1.584.196, fábrica pre-pizza $1.738.284, piso $1.111.136, 45 categorías;
+  asignación 8,14 % oct. según Federación de Pasteleros, dicho que no se sabe si
+  está incluida); CCT 329/00 ($1.863.345 + $106.211 sept. vía Perfil, + $137.888
+  oct. vía Cronista, $2.001.233 nov. vía escala Federación); CCT 389/04 (maestro
+  pizzero nivel 6 $1.292.026/$1.337.186/$1.524.806, cortador nivel 3
+  $1.099.139/$1.342.334, pizzerías con salón cat. C según Infoleg); CCT 139/90
+  mencionado sin cifras. LCT 200/201, Ley 27.802, Decreto 731/2024, SMVM
+  $398.800/$406.400; APYCE ~6.000 pizzerías (sin censo, dicho), Noche de la Pizza
+  15/09/2026 >1.500 comercios, 4,2 kg/hab; Indeed (2 sueldos) y Glassdoor
+  descartados explícitamente; ejemplo de recibo como cálculo propio; 8 FAQ, 24
+  fuentes. asistentelaboralargentino, federacionpasteleros, cronista, rappi,
+  argentina.gob.ar, magyp y la prensa .py/.bo no se pudieron abrir desde la
+  sesión (hosts no permitidos): se usaron los resúmenes de búsqueda con cifras.
+- `blog/tipos-de-harina-000-0000-diferencias/` — 3.311 palabras, es-AR, CTA
+  `/ar/programas/abc-panadero.html` + `pastelero-internacional.html` +
+  `/ar/#contacto`. Foto `panaderia-amasado-manos-01`. CAA art. 661 (0000
+  15,0/0,492/56–62/550; 000 15,0/0,65 con tolerancia 3 %/57–63/520; 00
+  14,7/0,678/58–65/500; tipos 0 y ½ 0 sin cifras por no poder verificarlas);
+  cenizas 900–920 °C; protocolo SAA 059; proteína y W orientativos (Directo al
+  Paladar); Ley 25.630 (30/2,2/6,3/1,3/13 mg/kg) y Decreto 597/2003; Ley 26.588
+  y Sin TACC; molienda dic. 2025–sep. 2026 5.633.125 t (+2,8 %), 450.000 t
+  exportadas, cosecha 27,9 Mt, FAIM informalidad 13,8 %; tablas de usos por
+  preparación, de otras harinas, de enriquecimiento y de 8 errores; 8 FAQ, 19
+  fuentes. Primera nota del blog que menciona "0000".
+
+Ampliadas: `que-se-aprende-curso-barista` 389 → 2.691 (ficha AR, tabla de 8
+temas, SCA 310-2021, Kantar 138 → 207 tazas, CABA 250–300 cafeterías de
+especialidad, World's 100 Best 2026, CCT 389/04 nivel 3, comparación con Arte
+Latte, 8 FAQ, FAQPage y Fuentes nuevas) y `donde-estudiar-gastronomia-ciudad-
+del-este` 429 → 2.391 (Censo 2022 325.819 / Gran CDE 578.920, Black Friday nov.
+2026 ~400.000 visitantes y +15 % ventas, Itaipú 330.078 1S2026, SNPP y talleres
+municipales, tabla de 4 opciones y de 18 programas con duración y cursada, Ley
+4995, Decreto 6225, INE, Sinafocal, Senatur; 8 FAQ; FAQPage y Fuentes nuevas; CTA
+`/py/ciudad-del-este.html` + `/py/programas/chef.html` + `/py/#contacto` en lugar
+de `/py/` y `/py/#catalogo`; autoría de Victoria Barrios mantenida).
+
+Enlazado: párrafo contextual nuevo antes de la FAQ en 52 notas existentes (las 6
+con tráfico histórico salvo cortes-de-verduras, que no tenía encaje; salsas-madre, fondos, serie de
+sueldos AR/CO/PY/BO, cluster panadería/pastelería, cluster BO, cluster PY).
+Entrantes nuevos: pizzero AR 17, harina 18, pastelero BO 23, curso barista +4
+(ya tenía 6), Ciudad del Este +7 (ya tenía 4). Desde las notas con tráfico se
+enlazaron además notas sin tráfico: `que-se-aprende-curso-parrillas-fuegos`,
+`estudiar-pasteleria-para-emprender`, `que-hace-chef-privado`,
+`primer-segundo-ano-chef-internacional`, `chef-costos-marketing-gestion-
+gastronomica`, `curso-barista-tecnica-servicio-practica`, `bartender-
+internacional-trabajar-barra`, `materiales-herramientas-estudiar-pasteleria`,
+`que-se-aprende-pastelero-internacional`. dateModified y modified_time
+actualizados en las 54 notas tocadas.
+
+Índice, feed y sitemap actualizados (3 tarjetas/ítems arriba; sitemap con 302
+URLs y `lastmod` 2026-11-30 en el índice y en las 57 notas tocadas; XML
+validado). Banco de fotos: 21 sin usar (se marcaron también las 3 fotos usadas
+el 2026-11-23 que habían quedado como SIN USAR). Verificación: JSON-LD válido, un
+h1, descriptions 158–165 caracteres, todos los enlaces e imágenes internos
+existen, sin hashes de raíz en las notas, GA4+Clarity+blog_cta_click en las 3
+notas nuevas. Pendiente detectado: la cabecera de `blog/index.html` usa
+`/#catalogo`, `/#filiales`, `/#contacto`, `/#certificados` y `/#wsp` (hashes de
+raíz, preexistentes; no se tocaron). No hay PIL ni ImageMagick: las fotos del
+banco ya vienen en 1200/800 jpg+webp 16:9, sólo se copiaron.
+
 ### 2026-11-23 — 3 notas nuevas + 2 ampliaciones + enlazado interno
 
 Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,

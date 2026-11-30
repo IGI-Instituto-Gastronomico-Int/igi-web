@@ -1,6 +1,6 @@
 # Banco de fotos del blog — reserva SIN USAR
 
-> Estado al 2026-11-16: 27 fotos sin usar, 33 usadas (ver tabla).
+> Estado al 2026-11-30: 21 fotos sin usar, 39 usadas (ver tabla). Las tres fotos usadas el 2026-11-23 no habían quedado marcadas; se corrigió en esta corrida.
 
 Fotos propias de IGI, procesadas para usarse como **imagen héroe** de las notas del blog.
 Armado el **2026-09-02** desde los bancos de Dropbox del titular.
@@ -48,7 +48,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `emplatado-flor-01` | Alumno decorando un plato con flor comestible | **SIN USAR** |
 | `emplatado-salon-01` | Chef emplatando en el salón de un restaurante | USADA en `cuanto-gana-bartender-paraguay` (2026-10-19) |
 | `hamburguesa-gourmet-01` | Hamburguesa gourmet terminada por una alumna | **SIN USAR** |
-| `pizza-artesanal-01` | Pizza artesanal sobre tabla de madera | **SIN USAR** |
+| `pizza-artesanal-01` | Pizza artesanal sobre tabla de madera | USADA en `cuanto-gana-pizzero-argentina` (2026-11-30) |
 
 ## Pastelería (15)
 
@@ -62,13 +62,13 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `pasteleria-torta-decorada-01` | Torta decorada con merengues de colores | USADA en `merengues-frances-italiano-suizo` (2026-10-26) |
 | `pasteleria-torta-artistica-01` | Torta artística terminada con decoración modelada | **SIN USAR** |
 | `pasteleria-soplete-01` | Postre en copa terminado con soplete | USADA en `puntos-del-almibar-azucar-caramelo` (2026-11-16) |
-| `postres-en-vaso-01` | Postres en vaso con frutos rojos | **SIN USAR** |
+| `postres-en-vaso-01` | Postres en vaso con frutos rojos | USADA en `gelatina-agar-pectina-gelificantes-pasteleria` (2026-11-23) |
 | `pasteleria-manga-vasitos-01` | Armado de postres individuales con manga | **SIN USAR** |
 | `pasteleria-cupcakes-01` | Alumna decorando cupcakes | **SIN USAR** |
 | `pasteleria-petit-fours-01` | Chef con bandeja de petit fours | USADA en `chocolateria-profesional-que-se-aprende` (2026-09-07) |
 | `pasteleria-vitrina-01` | Pastelera junto a una vitrina de tortas | USADA en `cuanto-gana-pastelero-paraguay` (2026-09-28) |
 | `pasteleria-tarta-alumna-01` | Alumna apoyada en la mesada junto a su tarta | **SIN USAR** |
-| `pasteleria-torta-armado-01` | Armado y decorado de una torta en la mesada | **SIN USAR** |
+| `pasteleria-torta-armado-01` | Armado y decorado de una torta en la mesada | USADA en `pastelero-internacional-bolivia-que-se-aprende` (2026-11-30) |
 
 ## Panadería (8)
 
@@ -78,7 +78,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `panaderia-croissants-01` | Croissants y facturas terminadas sobre la mesada | USADA en `masas-laminadas-hojaldre-croissant` (2026-11-02) |
 | `panaderia-amasado-palote-01` | Amasado con palote en clase de panificación | USADA en `masas-basicas-pasteleria-guia` (2026-09-28) |
 | `panaderia-bandeja-panes-01` | Bandeja de panes y bollos terminados | USADA en `cuanto-gana-panadero-paraguay` (2026-11-16) |
-| `panaderia-amasado-manos-01` | Detalle de manos amasando sobre la mesada | **SIN USAR** |
+| `panaderia-amasado-manos-01` | Detalle de manos amasando sobre la mesada | USADA en `tipos-de-harina-000-0000-diferencias` (2026-11-30) |
 | `panaderia-bollos-clase-01` | Clase de panadería armando bollos | **SIN USAR** |
 | `panaderia-horno-industrial-01` | Horno industrial en uso durante la clase | **SIN USAR** |
 | `panaderia-horno-facturas-01` | Chef sacando una bandeja de facturas del horno | USADA en `cuanto-gana-panadero-argentina` (2026-10-05) |
@@ -103,7 +103,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `aula-clase-cocina-01` | Clase de cocina con el grupo alrededor de la isla | USADA en `donde-estudiar-gastronomia-bogota` (2026-09-07) |
 | `aula-clase-teorica-01` | Clase teórica en aula con proyector | USADA en `cuanto-cuesta-estudiar-gastronomia-bolivia` (2026-11-09) |
 | `aula-alumnos-estudio-01` | Alumnos estudiando en el aula | USADA en `cuanto-cuesta-estudiar-gastronomia-colombia` (2026-11-02) |
-| `clase-cortes-verduras-01` | Clase práctica de cortes de verduras | **SIN USAR** |
+| `clase-cortes-verduras-01` | Clase práctica de cortes de verduras | USADA en `abc-chef-colombia-que-se-aprende` (2026-11-23) |
 | `clase-tecnicas-corte-01` | Alumnos practicando técnicas de corte en fila | USADA en `cuchillos-de-cocina-tipos-afilado` (2026-10-05) |
 
 ## Alumnos y prácticas (8)
@@ -111,7 +111,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | Archivo (base) | Descripción | Estado |
 |---|---|---|
 | `alumnos-amasado-grupo-01` | Grupo de alumnos amasando en la mesada | USADA en `que-se-aprende-curso-pastas-salsas-bolivia` (2026-10-19) |
-| `brigada-cocina-retrato-01` | Retrato de brigada de cocina en la escuela | **SIN USAR** |
+| `brigada-cocina-retrato-01` | Retrato de brigada de cocina en la escuela | USADA en `cuanto-gana-ayudante-de-cocina-argentina` (2026-11-23) |
 | `alumnos-emplatado-grupo-01` | Grupo de alumnos emplatando con el chef | USADA en `tecnico-laboral-cocina-internacional-colombia-que-es` (2026-09-28) |
 | `alumnos-emplatado-01` | Alumnos emplatando sobre tabla de corte | **SIN USAR** |
 | `alumnos-verduras-01` | Alumnos trabajando con verduras frescas | **SIN USAR** |
