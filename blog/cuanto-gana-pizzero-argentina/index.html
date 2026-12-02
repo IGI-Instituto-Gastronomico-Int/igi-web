@@ -20,6 +20,44 @@
 <meta name="twitter:description" content="Qué cobra un pizzero en Argentina en 2026 según el convenio de pizzerías, el de comidas rápidas y el gastronómico, con fuentes.">
 <meta name="twitter:image" content="https://www.igi-la.com/blog/cuanto-gana-pizzero-argentina/cuanto-gana-pizzero-ar-1200.jpg">
 <link rel="stylesheet" href="/blog/blog.css">
+<style>
+/* CTA de cursos de esta nota (2026-12-01). Colores y radios de blog.css. */
+.prose .cta-inline{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;border:1px solid var(--linea);border-radius:14px;background:var(--gris-claro);padding:16px 20px;margin:22px 0 30px}
+.prose .cta-inline .tx{flex:1 1 320px;min-width:0}
+.prose .cta-inline p{margin:0;font-size:15px;line-height:1.45;color:#3a3f4c}
+.prose .cta-inline p.t{font-weight:800;font-size:16.5px;color:var(--azul);margin-bottom:3px}
+.prose .cta-inline a,.prose .cta-cursos a{display:inline-block;font-weight:800;font-size:14.5px;line-height:1.25;text-decoration:none;text-align:center;padding:13px 20px;border-radius:30px}
+.prose .cta-inline a{flex:0 1 auto;background:var(--azul);color:#fff}
+.prose .cta-inline a:hover{background:var(--azul-2)}
+.prose .cta-final.cta-cursos{background:var(--azul);padding:32px 28px}
+.prose .cta-cursos>p{color:#d5d9e3;margin-bottom:20px;max-width:none}
+.prose .cta-cursos .ops{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.prose .cta-cursos .op{background:#fff;border-radius:14px;padding:18px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.prose .cta-cursos .pais{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gris)}
+.prose .cta-cursos .n{font-size:18px;font-weight:800;line-height:1.25;color:var(--azul)}
+.prose .cta-cursos .d{font-size:14.5px;line-height:1.45;color:#3a3f4c;flex:1;margin-bottom:12px}
+.prose .cta-cursos .op a{background:var(--naranja);color:var(--azul)}
+.prose .cta-cursos .op a:hover{background:var(--amarillo)}
+.prose .cta-cursos .py{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;text-align:left;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+.prose .cta-cursos .py .tx{flex:1 1 320px;min-width:0;font-size:14.5px;line-height:1.45;color:#d5d9e3}
+.prose .cta-cursos .py .pais{color:#d5d9e3;display:block}
+.prose .cta-cursos .py .n{font-size:15.5px;color:#fff;display:block}
+.prose .cta-cursos .py a{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.prose .cta-cursos .py a:hover{background:rgba(255,255,255,.12)}
+.prose .cta-inline a:focus-visible,.prose .cta-cursos a:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+@media(max-width:640px){
+  .prose .cta-inline{padding:13px 14px 14px;gap:10px;margin:18px 0 26px}
+  .prose .cta-inline p{font-size:14.5px}
+  .prose .cta-inline p.t{font-size:15.5px}
+  .prose .cta-inline a,.prose .cta-cursos .py a{flex:1 1 100%;font-size:14px;padding:13px 10px}
+  .prose .cta-final.cta-cursos{padding:24px 14px 20px}
+  .prose .cta-cursos>p{font-size:15px;margin-bottom:16px}
+  .prose .cta-cursos .ops{grid-template-columns:1fr;gap:10px}
+  .prose .cta-cursos .op{padding:14px 16px 16px}
+  .prose .cta-cursos .d{margin-bottom:10px}
+  .prose .cta-cursos .op a{align-self:stretch}
+}
+</style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "¿Cuánto gana un pizzero en Argentina? (2026)", "description": "Qué cobra un pizzero en Argentina en 2026 según el convenio de pizzerías (CCT 24/88), el de comidas rápidas y el gastronómico: básicos, adicionales y propinas.", "inLanguage": "es-AR", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "articleSection": "Profesión y Salida Laboral", "image": "https://www.igi-la.com/blog/cuanto-gana-pizzero-argentina/cuanto-gana-pizzero-ar-1200.jpg", "author": {"@type": "Organization", "name": "Equipo Editorial de IGI", "url": "https://www.igi-la.com/"}, "publisher": {"@type": "EducationalOrganization", "name": "Instituto Gastronómico Internacional", "alternateName": "IGI", "url": "https://www.igi-la.com/", "logo": {"@type": "ImageObject", "url": "https://www.igi-la.com/logo-header.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.igi-la.com/blog/cuanto-gana-pizzero-argentina/"}}
 </script>
@@ -43,11 +81,26 @@
   }catch(e){}
   document.addEventListener('DOMContentLoaded',function(){
     var slug=(location.pathname.match(/^\/blog\/([^\/]+)\//)||[])[1]||'blog-index';
-    document.querySelectorAll('.cta-final a').forEach(function(a){
-      a.addEventListener('click',function(){
-        igiTrack('blog_cta_click',{article:slug,cta_text:(a.textContent||'').trim().slice(0,80),cta_url:a.getAttribute('href')||''});
+    var ctas=document.querySelectorAll('.cta-inline,.cta-final');
+    function ctaP(box,a){
+      var p={article:slug,article_slug:slug,cta_position:box.getAttribute('data-cta')||'final'};
+      if(a){ var u=a.getAttribute('href')||'';
+        p.course_name=a.getAttribute('data-course')||''; p.destination_country=a.getAttribute('data-country')||''; p.destination_url=u;
+        p.cta_text=(a.textContent||'').trim().slice(0,80); p.cta_url=u; }
+      return p;
+    }
+    ctas.forEach(function(box){
+      box.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click',function(){ igiTrack('blog_cta_click',ctaP(box,a)); });
       });
     });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var b=e.target;
+        if(e.isIntersecting){ if(!b._v) b._v=setTimeout(function(){ io.unobserve(b); var l=b.querySelectorAll('a'); igiTrack('blog_cta_view',ctaP(b,l.length===1?l[0]:null)); },1000); }
+        else if(b._v){ clearTimeout(b._v); b._v=null; }
+      }); },{threshold:.5});
+      ctas.forEach(function(b){ io.observe(b); });
+    }
     document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp"]').forEach(function(a){
       a.addEventListener('click',function(){ igiTrack('whatsapp_click',{origen:'blog',article:slug}); });
     });
@@ -145,6 +198,14 @@
       <p>La pizza es uno de los oficios más extendidos de la gastronomía argentina: hay pizzerías en cada barrio, en cada ciudad de provincia y en cada centro comercial. Sin embargo, la pregunta «cuánto gana un pizzero» rara vez tiene una respuesta directa, porque el mismo trabajo (estirar, armar y hornear) puede estar pago por tres convenios colectivos diferentes según el tipo de empleador. Esta guía ordena esa información con las escalas publicadas para el último trimestre de 2026, señala dónde las cifras son oficiales y dónde son estimaciones, y explica qué decisiones de carrera mueven el ingreso.</p>
 
       <div class="answer-box"><h2>💬 En pocas palabras</h2><p>En Argentina el sueldo formal de un pizzero depende del convenio que rige en su lugar de trabajo. En las <b>pizzerías, pizza-café, rotiserías y casas de empanadas</b> rige el <b>CCT 24/88</b> (Federación de Pasteleros): para octubre de 2026 los básicos publicados van de <b>$1.111.136</b> en la categoría más baja a <b>$2.231.026</b> para el <b>maestro pizzero</b> responsable de la cuadra, con <b>$1.584.196</b> para el segundo pizzero y el hornero. En las <b>cadenas de comida rápida</b> (CCT 329/00) el maestro pizzero tenía un básico de <b>$1.863.345</b> más <b>$137.888</b> no remunerativos en octubre, y de <b>$2.001.233</b> en noviembre, cuando esa suma se incorporó al básico. En <b>restaurantes y pizzerías con salón</b> encuadradas en el convenio gastronómico (CCT 389/04) el maestro pizzero está en el <b>nivel 6</b>, con básicos de <b>$1.292.026</b> a <b>$1.524.806</b> según la categoría del local para julio–septiembre de 2026, más adicionales que suman cerca de un 32 %. Son montos brutos de convenio: a eso se agregan antigüedad, horas nocturnas y propinas. La formación técnica es lo que permite pasar de ayudante a maestro, que es el salto de ingreso más grande del oficio.</p></div>
+
+      <aside class="cta-inline" data-cta="inicio" aria-label="Formación en IGI">
+        <div class="tx">
+          <p class="t">¿Querés aprender a elaborar pizzas con técnica profesional?</p>
+          <p>Capacitate en IGI y desarrollá tus habilidades en la elaboración de masas, pizzas y empanadas con formación práctica.</p>
+        </div>
+        <a href="/ar/programas/abc-chef.html" data-course="ABC Chef" data-country="AR">Consultá los próximos inicios de ABC Chef</a>
+      </aside>
 
       <h2 id="convenios">Tres convenios para un mismo oficio</h2>
 
@@ -314,13 +375,26 @@
       </div>
       <p class="rev-note">✔ Revisado por el Equipo Académico del Instituto Gastronómico Internacional (IGI).</p>
 
-      <div class="cta-final">
-        <h2>¿Querés aprender a hacer masas con técnica profesional?</h2>
-        <p>Conocé los cursos ABC Chef y ABC Panadero de IGI, encontrá tu filial y consultá los próximos inicios en Argentina.</p>
-        <div class="btns">
-          <a class="b b1" href="/ar/programas/abc-chef.html">Ver curso ABC Chef</a>
-          <a class="b b2" href="/ar/programas/abc-panadero.html">Ver curso ABC Panadero</a>
-          <a class="b b3" href="/ar/#contacto">Pedir información</a>
+      <div class="cta-final cta-cursos" data-cta="final">
+        <h2>Transformá tu pasión por la gastronomía en una profesión.</h2>
+        <p>Elegí tu formación en IGI y consultá horarios, aranceles y próximos inicios.</p>
+        <div class="ops">
+          <div class="op">
+            <span class="pais">Argentina</span>
+            <strong class="n">ABC Chef</strong>
+            <span class="d">Formación práctica en cocina, panes, pizzas y empanadas.</span>
+            <a href="/ar/programas/abc-chef.html" data-course="ABC Chef" data-country="AR">Consultar por ABC Chef</a>
+          </div>
+          <div class="op">
+            <span class="pais">Argentina</span>
+            <strong class="n">ABC Panadero</strong>
+            <span class="d">Aprendé métodos de amasado, la función de cada ingrediente y la elaboración de panificados.</span>
+            <a href="/ar/programas/abc-panadero.html" data-course="ABC Panadero" data-country="AR">Consultar por ABC Panadero</a>
+          </div>
+        </div>
+        <div class="py">
+          <span class="tx"><span class="pais">Paraguay</span><strong class="n">Maestro Pizzero Profesional</strong>Formación especializada en elaboración de pizzas, masas, fermentación y producción. Se dicta en IGI Paraguay.</span>
+          <a href="/py/programas/maestro-pizzero.html" data-course="Maestro Pizzero Profesional" data-country="PY">Consultar por Maestro Pizzero</a>
         </div>
       </div>
 
@@ -348,8 +422,8 @@
         <li><a href="https://despertarentrerriano.com/argentina-alcanzo-el-puesto-23-en-el-ranking-internacional-de-consumo-de-pizza/" rel="nofollow noopener" target="_blank">Despertar Entrerriano — Argentina en el puesto 23 del ranking internacional de consumo de pizza: unos 4,2 kilos por persona al año (World Population Review)</a></li>
         <li><a href="https://ar.indeed.com/salaries/Pizzero-Salaries" rel="nofollow noopener" target="_blank">Indeed Argentina — Sueldo de pizzero/a: promedio basado en dos sueldos informados (consultado en noviembre de 2026; no se usa como referencia)</a></li>
         <li><a href="https://www.inti.gob.ar/assets/uploads/files/certificaciones/manipuladores-de-alimentos/02/Capitulo_I.pdf" rel="nofollow noopener" target="_blank">Código Alimentario Argentino, Capítulo I (vía INTI) — Art. 21: carnet de manipulador de alimentos obligatorio (PDF)</a></li>
-        <li><a href="https://www.igi-la.com/ar/programas/abc-chef.html" rel="nofollow noopener" target="_blank">IGI Argentina — Ficha del curso ABC Chef: 5 meses, 1 clase semanal de 2 horas, materia Panes, pizzas y empanadas</a></li>
-        <li><a href="https://www.igi-la.com/py/programas/maestro-pizzero.html" rel="nofollow noopener" target="_blank">IGI Paraguay — Ficha del curso Maestro Pizzero Profesional: 6 meses, 48 horas, masas, fermentación, estilos y producción</a></li>
+        <li><a href="https://www.igi-la.com/ar/programas/abc-chef.html" rel="noopener" target="_blank">IGI Argentina — Ficha del curso ABC Chef: 5 meses, 1 clase semanal de 2 horas, materia Panes, pizzas y empanadas</a></li>
+        <li><a href="https://www.igi-la.com/py/programas/maestro-pizzero.html" rel="noopener" target="_blank">IGI Paraguay — Ficha del curso Maestro Pizzero Profesional: 6 meses, 48 horas, masas, fermentación, estilos y producción</a></li>
       </ul>
       <p><em>Datos verificados por búsqueda web el 30 de noviembre de 2026. Las escalas de los tres convenios se actualizan varias veces al año y los montos de octubre y noviembre pueden tener correcciones en las tablas oficiales de cada sindicato; esta nota se revisa periódicamente.</em></p>
 
