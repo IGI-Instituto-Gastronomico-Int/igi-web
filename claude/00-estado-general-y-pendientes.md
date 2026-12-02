@@ -26,8 +26,39 @@
    70 a 165 caracteres, enlaces e imágenes existentes, cero directivas
    internas filtradas al texto.
 9. Publicar en `main`; si el push es rechazado, rama `claude/blog-<fecha>` + PR.
+10. Fuentes y enlaces salientes (política editorial, 2026-12-01): las fuentes
+    externas son organismos oficiales, sindicatos, cámaras empresariales,
+    publicaciones científicas, estadísticas públicas y fuentes sectoriales
+    independientes. No se mencionan, recomiendan ni enlazan otras
+    instituciones de enseñanza gastronómica, ni se hacen comparaciones
+    comerciales con ellas; se priorizan los enlaces internos a carreras,
+    cursos, filiales y notas de IGI. Una referencia documental legítima e
+    indispensable no se borra: se busca una fuente independiente que respalde
+    lo mismo. Nunca inventar fuentes, datos ni atributos institucionales.
+    Los enlaces a páginas propias (`igi-la.com`) no llevan `nofollow`.
+11. `blog/cuanto-gana-pizzero-argentina/` tiene CTA editados a mano el
+    2026-12-01 (bloque `.cta-inline` después del answer-box, `.cta-final
+    .cta-cursos` al final, `<style>` propio y medición con `blog_cta_view` y
+    `cta_position`). No regenerar esa nota desde plantilla ni pisar esos
+    bloques; el enlazado interno puede seguir tocando los párrafos. No cambiar
+    su fecha editorial por estos CTA. Es una prueba en una sola nota: no
+    replicar en otras sin autorización.
 
 ## Resumen de corridas
+
+### 2026-12-01 — CTA comerciales en cuanto-gana-pizzero-argentina (sesión interactiva)
+
+Un solo archivo de página modificado: `blog/cuanto-gana-pizzero-argentina/index.html`
+(base `406fac4`). Se agregó un CTA discreto después de «En pocas palabras»
+(ABC Chef AR), se reemplazó el `cta-final` por uno con ABC Chef y ABC Panadero
+(Argentina, prioridad visual) y Maestro Pizzero Profesional (Paraguay,
+secundario e identificado), se quitó `nofollow` de los 2 enlaces internos de
+Fuentes y se amplió la medición: `blog_cta_click` conserva `article`,
+`cta_text`, `cta_url` y suma `article_slug`, `cta_position` (inicio/final),
+`course_name`, `destination_country`, `destination_url`; evento nuevo
+`blog_cta_view` (50 % visible durante 1 s, una vez por bloque). Sin cambios en
+title, description, canonical, robots, OG, JSON-LD, h1, encabezados
+informativos, tablas, FAQ, fuentes, fechas, sitemap, RSS ni índice.
 
 ### 2026-11-30 — 3 notas nuevas + 2 ampliaciones + enlazado interno
 
