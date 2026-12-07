@@ -46,6 +46,92 @@
 
 ## Resumen de corridas
 
+### 2026-12-07 — 3 notas nuevas + 2 ampliaciones + enlazado interno
+
+Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
+07/11 a 06/12/2026, limit 210 de 381 rutas; se ejecuta con
+execute_zapier_write_action aunque sólo lee). Blog en el top 210:
+metodos-de-coccion 791, salsas-madre 325, que-estudiar-chef 196, cuanto-gana-
+panadero-AR 193, diferencias 193, cuanto-gana-mozo-AR 178, fondos 155,
+mise-en-place 152, cuanto-cuesta-AR 151, barista-AR 150, chef-AR 150, cortes
+149, calcular-costo 123, pastelero-AR 120, bartender-AR 105, cremas 101,
+brigada 90, masas-laminadas 87, emulsiones 73, merengues 72. Evento
+blog_cta_click: 56 en 30 días (whatsapp_click 3.438, generate_lead 412).
+Fichas: /ar/ 11.721, home 4.402, /py/ 1.536, /cl/ 335, /co/ 268, /bo/ 200,
+/br/ 168, /uy/ 121; chef-internacional AR 819, barista AR 498, abc-chef AR 422,
+pastelero-int AR 388, abc-pastelero AR 352, bartender AR 273; filiales AR:
+Quilmes 222, La Plata 208, Mar del Plata 190, Bahía Blanca 178;
+/py/programas/tecnologia-alimentos 110; /bo/programas/barista 40. Datos en el
+scratchpad de la sesión (ga4_2026-12-07.txt), no en el repo.
+
+Nota sobre la consigna: `cuanto-cuesta-estudiar-gastronomia-argentina` ya tiene
+2.647 palabras (151 vistas/30 días), por eso se ampliaron dos notas cortas con
+intención "qué se aprende / salida laboral" y ficha con tráfico:
+`que-se-aprende-curso-bartender` (443 palabras; ficha Bartender AR 273 vistas) y
+`salida-laboral-tecnico-tecnologia-alimentos-paraguay` (251; la ficha PY tiene
+110 vistas). Colombia ya tiene 7 fichas y 7 notas (la consigna dice cero: está
+desactualizada). Brasil sigue en portugués con filiales "em breve": no se
+escribió nota BR. País de la semana: Bolivia (14 fichas, ahora 13 notas). La
+nota de intención de búsqueda fue una guía local ("dónde estudiar") porque la
+ficha /ar/la-plata.html es la 2.ª filial del sitio y no tenía nota. Chile y
+Uruguay sin fichas: nada.
+
+Investigación: los 5 agentes de búsqueda no pudieron abrir ninguna página
+externa (hosts no permitidos por la red de la sesión); todos los datos se
+tomaron de los extractos indexados de los buscadores, con doble fuente cuando
+hubo. Se dijo en la nota de levadura respecto del texto del CAA. Se descartó
+publicar precios de tortas en Bolivia y la cifra de 17.000 panaderías de FAIPA
+por no poder verificarlas.
+
+Publicado (cuerpo real dentro de `<article class="prose">`; generador propio en
+el scratchpad, misma estructura que las notas del 2026-11-30):
+- `blog/levadura-fresca-seca-instantanea-fermentacion-pan/` — 3.379 palabras,
+  es-AR, CTA `/ar/programas/abc-panadero.html` + `pastelero-internacional.html`
+  + `/ar/#contacto`. Foto `panaderia-bollos-clase-01`. Tablas de formatos,
+  conversión, temperaturas y errores; 8 FAQ, 32 fuentes; enlazada desde 11 notas
+  (harinas, masa madre, masas básicas, laminadas, panadería profesional, ABC
+  Panadero, pizzero, cuanto-gana-panadero, diferencias, métodos de cocción,
+  ciencia).
+- `blog/donde-estudiar-gastronomia-la-plata/` — 2.691 palabras, es-AR, CTA
+  `/ar/la-plata.html` + `/ar/programas/chef-internacional.html` +
+  `/ar/#contacto`. Foto `alumnos-verduras-01`. Tabla de 16 programas con
+  enlace a cada ficha, tabla CCT 389/04 (nivel 3 y 6, jul–sep y estimación
+  desde oct.), filiales cercanas Quilmes/Berazategui/Florencio Varela; 8 FAQ,
+  29 fuentes; enlazada desde 9 notas.
+- `blog/diseno-de-tortas-bolivia-que-se-aprende/` — 3.221 palabras, es-BO
+  (tz −04:00), CTA `/bo/programas/diseno-tortas.html` + `pastelero.html` +
+  `/bo/#contacto`. Foto `pasteleria-torta-artistica-01`. Tablas de ficha,
+  temario, coberturas y programas BO; sección de altura y de permisos
+  (Senasag, SEDES); sin precios de tortas (no hay relevamientos públicos,
+  dicho en la nota); 8 FAQ, 32 fuentes; enlazada desde 12 notas.
+
+Ampliadas: `que-se-aprende-curso-bartender` 443 → 2.567 (tabla AR/PY, 4
+materias, Difford's, IBA 102, 50 Best Bars 2026, normativa, CCT nivel 6,
+mercado; FAQPage y Fuentes nuevas; CTA suma `/ar/#contacto`) y
+`salida-laboral-tecnico-tecnologia-alimentos-paraguay` 251 → 2.943 (tabla de 8
+ámbitos, cadenas exportadoras 2025–2026, empleo INE/MTESS, normativa con el
+Decreto 7634/2017 aclarando que el director técnico exige título de grado,
+certificaciones y mercados, Aspatal, SMN; autoría Victoria Barrios mantenida;
+FAQPage y Fuentes nuevas; CTA `/py/#contacto` en lugar de `/py/`).
+
+Enlazado: párrafo contextual nuevo antes de la FAQ en 36 notas existentes
+(incluidas 5 de las 6 con tráfico histórico: diferencias, métodos de cocción,
+mise en place, brigada, que-estudiar-chef, cuanto-cuesta-AR; cortes-de-verduras
+sin encaje). Desde las notas con tráfico se enlazaron además notas sin tráfico:
+`que-se-aprende-curso-bartender` (desde mise en place, brigada y cuanto-cuesta-
+AR) y `salida-laboral-tecnico-tecnologia-alimentos-paraguay` (desde brigada).
+Entrantes: levadura 11, La Plata 9, tortas BO 12, bartender 9 (+3), tecnología
+PY 6 (+4). dateModified y modified_time actualizados en las 38 notas tocadas.
+
+Índice, feed y sitemap actualizados (3 tarjetas/ítems arriba; sitemap con 305
+URLs y `lastmod` 2026-12-07 en el índice y en las 41 notas nuevas o tocadas;
+XML validado). Banco de fotos: 19 sin usar. Verificación: JSON-LD válido en las
+155 notas, un h1, descriptions 154–162 caracteres, todos los enlaces e imágenes
+internos existen, sin hashes de raíz en las notas, GA4+Clarity+blog_cta_click en
+las 3 nuevas. Sin PIL/ImageMagick: las fotos del banco ya vienen en 1200/800
+jpg+webp 16:9, sólo se copiaron.
+
+
 ### 2026-12-01 — CTA comerciales en cuanto-gana-pizzero-argentina (sesión interactiva)
 
 Un solo archivo de página modificado: `blog/cuanto-gana-pizzero-argentina/index.html`
