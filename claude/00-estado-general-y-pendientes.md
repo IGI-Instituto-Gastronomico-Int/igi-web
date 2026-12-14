@@ -46,6 +46,97 @@
 
 ## Resumen de corridas
 
+### 2026-12-14 — 3 notas nuevas + 2 ampliaciones + enlazado interno
+
+Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
+14/11 a 13/12/2026, limit 210 de 330 rutas; se ejecuta con
+execute_zapier_write_action aunque sólo lee). Blog en el top 210:
+metodos-de-coccion 635, salsas-madre 383, cuanto-gana-mozo-AR 231,
+que-estudiar-chef 194, diferencias 184, cuanto-gana-chef-AR 177, cuanto-gana-
+panadero-AR 176, cuanto-cuesta-AR 162, /blog/ 157, cortes 150, barista-AR 134,
+mise-en-place 125, calcular-costo 114, pastelero-AR 110, fondos 99, cremas 93,
+bartender-AR 90, brigada 85, laminadas 80, cuanto-cuesta-CO 78, emulsiones 73,
+cuanto-dura-carrera-chef 70, alfajor 69, que-estudiar-pastelero 65, merengues
+62, chef-CO 61, cuanto-cuesta-PY 60, bogota 55. Evento blog_cta_click: 60 en 30
+días (whatsapp_click 3.348, generate_lead 399, postulacion 108). Fichas: /ar/
+11.347, home 4.288, /py/ 1.361, chef-internacional AR 831, barista AR 513,
+abc-chef AR 422→452, abc-pastelero y pastelero-int AR 379, /cl/ 307,
+cocineritos AR 283, /co/ 281, bartender AR 279, maestro-pastelero AR 256, /bo/
+216, /br/ 150; barista BO 54, barista CO 17, restrepo-bogota 115. Datos en el
+scratchpad de la sesión (ga4_2026-12-14.txt), no en el repo.
+
+Nota sobre la consigna: `cuanto-cuesta-estudiar-gastronomia-argentina` ya tiene
+2.950 palabras (162 vistas), así que se ampliaron dos notas cortas con intención
+y ficha con tráfico: `que-hace-bartender-profesional` (655 palabras, 22 vistas;
+ficha Bartender AR 279) y `materias-chef-internacional` (639, 10 vistas; ficha
+Chef Internacional AR 831, la más vista del sitio). País de la semana: Colombia
+(7 fichas, 7 notas → 8), para rotar después de cinco semanas de Bolivia; la
+consigna sigue diciendo "Colombia cero notas" y está desactualizada. Brasil sigue
+en portugués con filiales "em breve": no se escribió nota BR. Chile y Uruguay
+sin fichas: nada. La nota de intención es la hermana de `cuanto-dura-carrera-
+chef` (70 vistas/30 días), que no tenía par para pastelería.
+
+Investigación: los 3 agentes de búsqueda no pudieron abrir ninguna página
+externa (hosts no permitidos por la red de la sesión); todos los datos se
+tomaron de los extractos indexados de los buscadores, con doble fuente cuando
+hubo, y se dijo en la nota de fuentes de cada una. Se descartaron: Glassdoor
+(5 reportes), el conteo privado de cafeterías de Delectatech, el programa Toma
+Café (terminado), la cifra "57 °C × 75 min" de pasteurización (no verificada) y
+la prohibición de venta de huevos cascados del CAA (artículo no localizado).
+
+Publicado (cuerpo real dentro de `<article class="prose">`; generador propio en
+el scratchpad, misma estructura que las notas del 2026-12-07):
+- `blog/cuanto-gana-barista-colombia/` — 4.235 palabras, es-CO (tz −05:00),
+  CTA `/co/programas/barista.html` + `/co/restrepo-bogota.html` +
+  `/co/#contacto`. Foto `chef-retrato-cocina-02` (NO hay foto de barista en el
+  banco: las dos únicas ya se usaron; se eligió un retrato profesional y se
+  avisó). Tablas de sueldos (8 filas), liquidación, factores y mercado del café;
+  SMMLV 2026 con el capítulo judicial y la negociación 2027 sin cifra; 8 FAQ, 34
+  fuentes; enlazada desde 10 notas.
+- `blog/cuanto-dura-carrera-pastelero/` — 3.994 palabras, es-AR, CTA
+  `/ar/programas/pastelero-internacional.html` + `abc-pastelero.html` +
+  `/ar/#contacto`. Foto `pasteleria-tarta-alumna-01`. Tabla de 11 formaciones
+  de pastelería AR/PY/BO/CO con enlace a cada ficha, factores, plazos del CCT
+  272/96 (10 y 24 meses), escalas oct. 2026, CAP Pâtissier y BLS, mercado AR,
+  salarios mínimos PY/BO/CO, trámites para emprender; 8 FAQ, 29 fuentes;
+  enlazada desde 12 notas.
+- `blog/huevos-tecnicas-de-coccion-temperaturas/` — 5.063 palabras, es-AR, CTA
+  `/ar/programas/chef-internacional.html` + `abc-chef.html` + `/ar/#contacto`.
+  Foto `chef-cucharon-01` (tiene un bowl de huevos en cuadro). Tablas de
+  coagulación (9 filas), inocuidad (7) y errores (8); técnicas hervido, poché,
+  63 °C, sartén, horno; altura; CAA arts. 491–500; espumas y emulsiones;
+  consumo CAPIA/ILH/Fenavi/ANA; 8 FAQ, 37 fuentes; enlazada desde 13 notas.
+
+Ampliadas: `que-hace-bartender-profesional` 655 → 3.677 (jornada hora por hora,
+técnicas con datos de Difford's e IBA, costos de barra, Leyes 24.788/27.714 y
+art. 21 CAA, tabla "qué hace y qué no", convenio nivel 6/3 con escala jul–sep y
+8,03 % oct., FEHGRA/CABA/50 Best Bars, carrera de ayudante a bar manager, fichas
+AR/PY/CO; FAQPage y Fuentes nuevas; 7 FAQ, 21 fuentes; autoría Equipo Académico
+mantenida, publicación 2026-08-24 mantenida) y `materias-chef-internacional` 639
+→ 2.836 (tabla de ficha AR/PY, tabla de las 22 materias con qué se aprende en
+cada una, secciones por área con enlaces a 20 guías técnicas, título y Ley
+4995/2013, mercado PY con Sinafocal/INE/Senatur/SMN; FAQPage y Fuentes nuevas;
+7 FAQ, 10 fuentes; CTA suma `/py/programas/pastelero.html` y `/py/#contacto`).
+
+Enlazado: párrafo contextual nuevo antes de la FAQ en 39 notas existentes
+(incluidas 5 de las 6 con tráfico histórico: metodos-de-coccion, diferencias,
+que-estudiar-chef, mise-en-place, brigada y cuanto-cuesta-AR; cortes-de-verduras
+sin encaje). Desde las notas con tráfico se enlazaron además notas sin tráfico:
+`estudiar-pasteleria-para-emprender` (desde cuanto-cuesta-AR) y
+`materias-chef-internacional` (ya estaba enlazada desde que-estudiar-chef).
+Entrantes: barista CO 10, pastelero 12, huevos 13, bartender 9, materias 17.
+dateModified y modified_time actualizados en las 44 notas tocadas.
+
+Índice, feed y sitemap actualizados (3 tarjetas/ítems arriba; sitemap con 308
+URLs y `lastmod` 2026-12-14 en el índice y en las 44 notas nuevas o tocadas;
+XML validado). Banco de fotos: 16 sin usar (ya no hay fotos de barista,
+bartender, parrilla, mozo ni chocolate). Verificación: JSON-LD válido en las 44
+notas tocadas, un h1, descriptions 146–161 caracteres, todos los enlaces e imágenes internos existen, sin hashes
+de raíz en las notas, GA4+Clarity+blog_cta_click en las 5 nuevas/ampliadas,
+render comprobado con Playwright (sin errores de consola salvo los hosts de
+analítica bloqueados por la red de la sesión). PIL y convert disponibles esta
+vez, pero no hicieron falta: las fotos del banco ya vienen en 1200/800 jpg+webp.
+
 ### 2026-12-07 — 3 notas nuevas + 2 ampliaciones + enlazado interno
 
 Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,

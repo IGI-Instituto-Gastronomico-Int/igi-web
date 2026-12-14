@@ -1,6 +1,6 @@
 # Banco de fotos del blog — reserva SIN USAR
 
-> Estado al 2026-12-07: 19 fotos sin usar, 41 usadas (ver tabla).
+> Estado al 2026-12-14: 16 fotos sin usar, 44 usadas (ver tabla).
 
 Fotos propias de IGI, procesadas para usarse como **imagen héroe** de las notas del blog.
 Armado el **2026-09-02** desde los bancos de Dropbox del titular.
@@ -37,10 +37,10 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `chef-clase-fuego-01` | Chef instructor y alumna trabajando sobre el fuego | USADA en `cuanto-gana-chef-colombia` (2026-09-21) |
 | `chef-coccion-olla-01` | Chef cocinando en olla sobre la cocina industrial | USADA en `fondos-de-cocina-guia` (2026-09-21) |
 | `chef-retrato-cocina-01` | Retrato de chef con brazos cruzados en cocina profesional | **SIN USAR** |
-| `chef-retrato-cocina-02` | Retrato de chef mujer en cocina profesional | **SIN USAR** |
+| `chef-retrato-cocina-02` | Retrato de chef mujer en cocina profesional | USADA en `cuanto-gana-barista-colombia` (2026-12-14) |
 | `cocina-flambeado-01` | Flambeado con llama alta frente a los alumnos | USADA en `que-se-aprende-curso-parrillas-bolivia` (2026-11-02) |
 | `chef-olla-cocina-02` | Chef con olla en cocina de la escuela | USADA en `arroces-y-risotto-tecnica` (2026-11-09) |
-| `chef-cucharon-01` | Chef extendiendo un cucharón hacia cámara | **SIN USAR** |
+| `chef-cucharon-01` | Chef extendiendo un cucharón hacia cámara | USADA en `huevos-tecnicas-de-coccion-temperaturas` (2026-12-14) |
 | `emplatado-fine-dining-01` | Emplatado fino con pinza sobre plato terminado | USADA en `que-se-aprende-curso-sushi-bolivia` (2026-10-05) |
 | `emplatado-salsa-01` | Chef sirviendo salsa sobre el plato | USADA en `salsas-madre-cocina-guia` (2026-09-14) |
 | `emplatado-aceite-01` | Aceite en hilo sobre bocados emplatados | USADA en `emulsiones-en-cocina-guia` (2026-10-19) |
@@ -67,7 +67,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `pasteleria-cupcakes-01` | Alumna decorando cupcakes | **SIN USAR** |
 | `pasteleria-petit-fours-01` | Chef con bandeja de petit fours | USADA en `chocolateria-profesional-que-se-aprende` (2026-09-07) |
 | `pasteleria-vitrina-01` | Pastelera junto a una vitrina de tortas | USADA en `cuanto-gana-pastelero-paraguay` (2026-09-28) |
-| `pasteleria-tarta-alumna-01` | Alumna apoyada en la mesada junto a su tarta | **SIN USAR** |
+| `pasteleria-tarta-alumna-01` | Alumna apoyada en la mesada junto a su tarta | USADA en `cuanto-dura-carrera-pastelero` (2026-12-14) |
 | `pasteleria-torta-armado-01` | Armado y decorado de una torta en la mesada | USADA en `pastelero-internacional-bolivia-que-se-aprende` (2026-11-30) |
 
 ## Panadería (8)
