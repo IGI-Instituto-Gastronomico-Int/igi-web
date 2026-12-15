@@ -707,6 +707,125 @@ footer a:hover{color:var(--naranja)}
   }catch(e){}
 })();
 </script>
+<style>
+/* Aviso de consentimiento para la medición publicitaria (píxel de Meta) */
+.igi-cb{position:fixed;left:18px;bottom:18px;z-index:90;width:430px;max-width:calc(100vw - 36px);box-sizing:border-box;background:#fff;color:#1d2433;border:1px solid #e3e6ec;border-radius:16px;box-shadow:0 14px 40px rgba(15,18,26,.28);padding:16px 18px 14px;font-size:13.5px;line-height:1.45;text-align:left}
+.igi-cb[hidden]{display:none!important}
+.igi-cb:focus{outline:none}
+.igi-cb h2{font-size:15px;line-height:1.3;margin:0 0 6px;font-weight:800;color:#1d2433}
+.igi-cb p{margin:0 0 12px;color:#333b4d}
+.igi-cb .igi-cb-est{font-size:12px;color:#5b6475;margin:10px 0 0}
+.igi-cb-btns{display:flex;gap:10px}
+.igi-cb-btns button{flex:1 1 0;min-height:44px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;padding:10px 12px}
+.igi-cb-si{background:#C25E00;color:#fff;border:2px solid #C25E00}
+.igi-cb-no{background:#fff;color:#1d2433;border:2px solid #1d2433}
+.igi-cb-btns button:focus-visible,.igi-cb-pref:focus-visible{outline:3px solid #1d6fd6;outline-offset:2px}
+.igi-cb-pref{background:none;border:0;padding:0;margin:0;color:#c3c9d6;font:inherit;text-decoration:underline;cursor:pointer}
+.igi-cb-pref:hover{color:#fff}
+@media(max-width:640px){
+  .igi-cb{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+  body.igi-cb-on{padding-bottom:var(--igi-cb-h,0px)}
+}
+</style>
+<script>
+/* ===== Píxel de Meta "IGI Web - Reclutamiento Paraguay" — SOLO con consentimiento publicitario =====
+   - Sin aceptación explícita no se carga nada de Meta: ni el script, ni cookies, ni llamadas.
+   - A Meta nunca van datos del postulante: sin coincidencias avanzadas, sin eventos automáticos
+     (autoConfig=false) y con parámetros de lista cerrada (país, puesto, zona, cantidad de filiales).
+   - JobApplication lo pide campConversion() únicamente con la confirmación del servidor (ok + id)
+     y se envía una sola vez por postulación.
+   - No toca GA4 ni Clarity. */
+(function(){
+  var PIXEL_ID='1881684466482765', CK='igi_consent_ads', SK='igi_ja_sent', PK='igi_ja_pend', DIAS=365;
+  var PUESTOS=['Asesor Educativo','Personal Administrativo','Instructor de Gastronomía','Maestranza','Otro'];
+  var mem={}, cargado=false, enviados={}, caja=null;
+  function sGet(st,k){ var v=null; try{ v=JSON.parse(window[st].getItem(k)||'null'); }catch(e){} return v==null?(mem[st+k]==null?null:mem[st+k]):v; }
+  function sSet(st,k,v){ mem[st+k]=v; try{ window[st].setItem(k,JSON.stringify(v)); }catch(e){} }
+  function sDel(st,k){ delete mem[st+k]; try{ window[st].removeItem(k); }catch(e){} }
+  function gpc(){ try{ return navigator.globalPrivacyControl===true; }catch(e){ return false; } }
+  /* '' = todavía no eligió · 'granted' = aceptó · 'denied' = rechazó. La elección vale 12 meses. */
+  function estado(){ var c=sGet('localStorage',CK);
+    return (c&&(c.v==='granted'||c.v==='denied')&&c.t&&(+new Date()-c.t)<DIAS*864e5)?c.v:''; }
+  function permitido(){ return estado()==='granted'; }
+  function cargar(){
+    if(cargado) return; cargado=true;
+    var f=window, n;
+    if(!f.fbq){
+      n=f.fbq=function(){ n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments); };
+      if(!f._fbq) f._fbq=n; n.push=n; n.loaded=true; n.version='2.0'; n.queue=[];
+      var t=document.createElement('script'); t.async=true; t.src='https://connect.facebook.net/en_US/fbevents.js';
+      (document.head||document.documentElement).appendChild(t);
+    }
+    f.fbq.disablePushState=true;                 /* un solo PageView por carga */
+    f.fbq('set','autoConfig',false,PIXEL_ID);    /* sin eventos automáticos (clics en botones, datos del formulario, microdatos) */
+    f.fbq('consent','grant');
+    f.fbq('init',PIXEL_ID);                      /* sin segundo argumento: no hay coincidencias avanzadas */
+    f.fbq('track','PageView');
+  }
+  function borrarCookies(){ try{
+    var h=location.hostname.split('.'), ds=[''], i;
+    for(i=0;i<h.length-1;i++) ds.push('.'+h.slice(i).join('.'));
+    ['_fbp','_fbc'].forEach(function(c){ ds.forEach(function(d){ document.cookie=c+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:''); }); });
+  }catch(e){} }
+  /* Solo valores de lista cerrada: nada de lo que la persona escribe puede llegar a Meta por acá. */
+  function limpiar(p){ p=p||{}; var o={}, a;
+    a=[].concat(p.paises||[]).map(function(x){ return (''+x).toUpperCase(); }).filter(function(x,i,l){ return /^[A-Z]{2}$/.test(x)&&l.indexOf(x)===i; });
+    if(a.length) o.pais=a.join(',');
+    a=[].concat(p.puestos||[]).map(function(x){ x=''+x; return /^Otro/.test(x)?'Otro':x; }).filter(function(x,i,l){ return PUESTOS.indexOf(x)>=0&&l.indexOf(x)===i; });
+    if(a.length) o.puesto=a.join(', ');
+    var n=parseInt(p.filiales,10); if(n>0&&n<200) o.filiales=n;
+    if(/^[a-z0-9 ]{1,40}$/.test(''+(p.zona||''))) o.zona=''+p.zona;
+    return o; }
+  function enviarJA(id,p){
+    id=''+id; var ya=sGet('sessionStorage',SK); if(!Array.isArray(ya)) ya=[];
+    if(enviados[id]||ya.indexOf(id)>=0) return false;           /* ya enviado: no se duplica */
+    enviados[id]=1; ya.push(id); sSet('sessionStorage',SK,ya.slice(-50));
+    window.fbq('trackCustom','JobApplication',p,{eventID:'postulacion-'+id});
+    return true; }
+  /* La llama campConversion() cuando el servidor confirmó la recepción. */
+  function postulacion(id,datos){
+    if(id==null||id==='') return false;
+    var p=limpiar(datos);
+    if(!permitido()){ if(estado()==='') sSet('sessionStorage',PK,{id:''+id,p:p}); return false; }
+    cargar(); return enviarJA(id,p); }
+  /* Si la persona acepta después de postularse (misma pestaña), se envía esa única postulación pendiente. */
+  function pendiente(){ var pe=sGet('sessionStorage',PK); if(pe&&pe.id){ sDel('sessionStorage',PK); enviarJA(pe.id,pe.p||{}); } }
+  function alto(){ try{ if(caja&&!caja.hidden) document.documentElement.style.setProperty('--igi-cb-h',caja.offsetHeight+'px'); }catch(e){} }
+  function cerrar(){ if(caja) caja.hidden=true; try{ document.body.classList.remove('igi-cb-on'); }catch(e){} }
+  function decidir(v){
+    sSet('localStorage',CK,{v:v,t:+new Date()}); cerrar();
+    try{ if(window.igiTrack) window.igiTrack('ads_consent',{decision:v,page:location.pathname}); }catch(e){}
+    if(v==='granted'){ if(cargado){ try{ window.fbq('consent','grant'); }catch(e){} } else cargar(); pendiente(); }
+    else { if(cargado){ try{ window.fbq('consent','revoke'); }catch(e){} } sDel('sessionStorage',PK); borrarCookies(); }
+  }
+  function el(tag,cls,txt){ var x=document.createElement(tag); if(cls) x.className=cls; if(txt) x.textContent=txt; return x; }
+  function abrir(foco){
+    if(!document.body) return;
+    if(!caja){
+      caja=el('div','igi-cb'); caja.id='igi-cb'; caja.setAttribute('role','dialog'); caja.setAttribute('aria-labelledby','igi-cb-t'); caja.setAttribute('aria-describedby','igi-cb-d'); caja.tabIndex=-1;
+      var h=el('h2','','¿Nos ayudás a medir nuestros avisos de empleo?'); h.id='igi-cb-t';
+      var d=el('p','','Si aceptás, usamos el píxel de Meta (Facebook e Instagram) para saber si nuestros avisos funcionan: Meta recibe datos de tu visita (la página, tu navegador y cookies). Nunca le enviamos tu nombre, teléfono, email, CV ni lo que escribas en el formulario. Podés postularte igual si rechazás.'); d.id='igi-cb-d';
+      var b=el('div','igi-cb-btns'), no=el('button','igi-cb-no','Rechazar'), si=el('button','igi-cb-si','Aceptar');
+      no.type='button'; si.type='button'; no.onclick=function(){ decidir('denied'); }; si.onclick=function(){ decidir('granted'); };
+      b.appendChild(no); b.appendChild(si);
+      var e=el('p','igi-cb-est'); e.id='igi-cb-e';
+      caja.appendChild(h); caja.appendChild(d); caja.appendChild(b); caja.appendChild(e);
+      document.body.appendChild(caja);
+      window.addEventListener('resize',alto);
+    }
+    var st=estado(), e2=document.getElementById('igi-cb-e');
+    if(e2){ e2.textContent=st==='granted'?'Tu elección actual: aceptaste. Podés cambiarla cuando quieras.':(st==='denied'?'Tu elección actual: rechazaste. Podés cambiarla cuando quieras.':''); e2.hidden=!st; }
+    caja.hidden=false; document.body.classList.add('igi-cb-on'); alto();
+    if(foco){ try{ caja.focus(); }catch(e){} }
+  }
+  window.igiAds={pixel:PIXEL_ID,estado:estado,abrir:function(){ abrir(true); },aceptar:function(){ decidir('granted'); },rechazar:function(){ decidir('denied'); },postulacion:postulacion};
+  if(permitido()) cargar();
+  else if(estado()===''&&!gpc()){
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ if(estado()==='') abrir(false); });
+    else abrir(false);
+  }
+})();
+</script>
 
 </head>
 <body>
@@ -859,7 +978,7 @@ footer a:hover{color:var(--naranja)}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2003–2026 IGI — Instituto Gastronómico Internacional</span>
+      <span>© 2003–2026 IGI — Instituto Gastronómico Internacional · <button type="button" class="igi-cb-pref" onclick="if(window.igiAds)igiAds.abrir()">Preferencias de publicidad</button></span>
       <div class="social-links">
         <a href="https://www.instagram.com/igi.argentina/" target="_blank" rel="noopener" title="@igi.argentina"><b>Instagram · @igi.argentina</b></a>
         <a href="https://www.facebook.com/Institutos.IGI" target="_blank" rel="noopener" title="Facebook /Institutos.IGI"><b>Facebook · Institutos.IGI</b></a>
@@ -971,16 +1090,21 @@ function campOrigen(){
   var txt=''; if(a.length||b.length){ txt='[Origen de la postulación] '+(a.length?'Enlace de campaña: '+a.join(' · '):'')+(a.length&&b.length?' | ':'')+(b.length?b.join(' · '):''); }
   return {txt:txt.slice(0,900),campos:campos};
 }
-/* Conversión: SOLO cuando el servidor confirmó la recepción (ok + id). El evento de Meta se dispara
-   únicamente si el píxel está instalado en la página (window.fbq); si no, no hace nada. */
-function campConversion(j,areas,paises,nFil){ try{
+/* Conversión: SOLO cuando el servidor confirmó la recepción (ok + id).
+   - Meta (JobApplication): lo envía igiAds.postulacion() si hay consentimiento publicitario, una sola vez por
+     postulación y únicamente con valores de lista cerrada (país, puesto, zona, cantidad de filiales). Sin UTM,
+     sin texto libre y sin ningún dato de la persona.
+   - GA4 (job_application): igual que antes, con los UTM. */
+function campConversion(j,areas,paises,nFil){
   if(!(j&&j.ok===true&&j.id)) return;
-  var p={pais:paises.join(','),puesto:areas.join(', ').slice(0,100),filiales:nFil};
-  if(CAMP.raw.zona) p.zona=CAMP.raw.zona;
-  CAMP_UTM_KEYS.forEach(function(k){ if(CAMP.utm[k]) p[k]=CAMP.utm[k]; });
-  if(typeof window.fbq==='function') window.fbq('trackCustom','JobApplication',p,{eventID:'postulacion-'+j.id});
-  if(window.igiTrack) window.igiTrack('job_application',p);
-}catch(e){} }
+  try{ if(window.igiAds) window.igiAds.postulacion(j.id,{paises:paises,puestos:areas,filiales:nFil,zona:CAMP.zona}); }catch(e){}
+  try{
+    var p={pais:paises.join(','),puesto:areas.join(', ').slice(0,100),filiales:nFil};
+    if(CAMP.raw.zona) p.zona=CAMP.raw.zona;
+    CAMP_UTM_KEYS.forEach(function(k){ if(CAMP.utm[k]) p[k]=CAMP.utm[k]; });
+    if(window.igiTrack) window.igiTrack('job_application',p);
+  }catch(e){}
+}
 /* Desplazamiento automático al formulario (solo con enlace de campaña o #postulacion). */
 var campTocado=false;
 function campScroll(){
