@@ -645,6 +645,9 @@ footer a:hover{color:var(--naranja)}
 .consent input{width:auto;margin-top:2px;accent-color:var(--naranja)}
 .tj-err{display:none;background:#FDECEC;border:1px solid #F3B4B4;color:#B42318;padding:11px 13px;border-radius:9px;font-size:13px;font-weight:600}
 .cv-nota{font-size:12.5px;color:var(--azul-2);background:#F4F5F7;border-radius:9px;padding:12px 14px}
+.pos-camp{display:none;background:#FFF4EA;border:1.5px solid #F9C9A0;border-left:5px solid var(--naranja);color:var(--azul);padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.5}
+.pos-camp b{color:var(--naranja-osc)}
+#postulacion{scroll-margin-top:110px}
 @media(max-width:820px){.valores-grid{grid-template-columns:1fr 1fr}.form-postulacion{grid-template-columns:1fr}}
 @media(max-width:520px){.valores-grid{grid-template-columns:1fr}}
 </style>
@@ -767,7 +770,7 @@ footer a:hover{color:var(--naranja)}
         <div class="puesto-card"><div class="pe">✨</div><h4>Otros perfiles</h4><p>¿Tenés otro perfil? Contanos en qué te gustaría sumar a la red IGI.</p></div>
       </div>
 
-      <div class="enc" style="margin:34px auto 16px">
+      <div class="enc" id="postulacion" style="margin:34px auto 16px">
         <div class="mini">Postulación</div>
         <h3>Dejá tu postulación</h3>
         <p>Elegí las áreas y las filiales que te interesan (podés elegir más de una) y completá tus datos.</p>
@@ -775,6 +778,7 @@ footer a:hover{color:var(--naranja)}
 
       <form class="form-postulacion" onsubmit="enviarPostulacion(event)">
         <div class="full tj-err" id="tj-err"></div>
+        <div class="full pos-camp" id="pos-camp"></div>
 
         <div><label class="fld">Nombre y apellido *</label><input id="pos-nom" required placeholder="Tu nombre y apellido"></div>
         <div><label class="fld">Email *</label><input id="pos-email" type="email" required placeholder="tucorreo@email.com"></div>
@@ -792,7 +796,7 @@ footer a:hover{color:var(--naranja)}
           <input id="pos-otro-txt" style="display:none;margin-top:10px" placeholder="¿Qué otro puesto te interesa?">
         </div>
 
-        <div class="full"><label class="fld">País y filial(es) * (podés elegir varias, incluso de distintos países)</label>
+        <div class="full"><label class="fld" id="pos-pais-lbl">País y filial(es) * (podés elegir varias, incluso de distintos países)</label>
           <select id="pos-pais"></select>
           <div class="fil-checks" id="pos-filiales"></div>
           <div class="pos-chips" id="pos-chips"></div>
@@ -874,11 +878,129 @@ var P2C={Argentina:'AR',Paraguay:'PY',Bolivia:'BO',Chile:'CL',Colombia:'CO',Bras
 var FILIALES={AR:[],PY:[],BO:[],CL:[],CO:[],UY:[],BR:[]};
 var POS_SEL=new Set(); var posPaisTouched=false;
 var POSTULACIONES_ENDPOINT='https://panel.igionline.com.ar/api/postulaciones.php';
+/* ===== Enlaces de campaña de reclutamiento (2026-12-15) =====
+   /trabaja/?pais=PY&puesto=asesor-educativo&zona=central[&filiales=luque,lambare][&utm_source=...]
+   - pais: código (AR PY BO CL CO UY BR) o nombre.           -> preselecciona el país
+   - puesto: slug del área (uno o varios, separados por coma). -> marca el/los puestos
+   - zona: clave de CAMP_ZONAS[pais] o, si no existe, el nombre de la provincia/departamento del panel.
+   - filiales: lista de ciudades o ids de filial (tiene prioridad sobre zona).
+   - utm_*: se conservan y viajan con la postulación.
+   Sin parámetros, la página se comporta exactamente igual que antes. */
+var CAMP_ZONAS={PY:{'central':['asuncion','lambare','luque','san lorenzo']}};
+var CAMP_PUESTOS={'asesor educativo':'Asesor Educativo','asesor':'Asesor Educativo','asesor comercial':'Asesor Educativo','asesor comercial educativo':'Asesor Educativo',
+  'personal administrativo':'Personal Administrativo','administrativo':'Personal Administrativo',
+  'instructor de gastronomia':'Instructor de Gastronomía','instructor gastronomia':'Instructor de Gastronomía','instructor':'Instructor de Gastronomía',
+  'maestranza':'Maestranza','otro':'Otro'};
+var CAMP_UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
+function campNorm(s){ s=(''+(s==null?'':s)).toLowerCase(); try{ s=s.normalize('NFD').replace(/[̀-ͯ]/g,''); }catch(e){} return s.replace(/[^a-z0-9]+/g,' ').replace(/^ +| +$/g,''); }
+function campEsc(s){ return (''+(s==null?'':s)).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function campLimpio(s,n){ return (''+(s==null?'':s)).replace(/[\u0000-\u001f<>]+/g,' ').replace(/ +/g,' ').replace(/^ | $/g,'').slice(0,n||100); }
+function campQuery(){ var o={}; try{ (location.search||'').replace(/^\?/,'').split('&').forEach(function(kv){ if(!kv)return;
+    var i=kv.indexOf('='), k=i<0?kv:kv.slice(0,i), v=i<0?'':kv.slice(i+1);
+    try{ k=decodeURIComponent(k.replace(/\+/g,' ')); }catch(e){} try{ v=decodeURIComponent(v.replace(/\+/g,' ')); }catch(e){}
+    k=k.toLowerCase(); if(!(k in o)) o[k]=v; }); }catch(e){} return o; }
+var CAMP=(function(){
+  var c={pais:'',puestos:[],zona:'',fil:[],limita:false,activo:false,utm:{},raw:{}};
+  try{
+    var q=campQuery(), k;
+    /* país: código o nombre */
+    var p=(q.pais||'').replace(/^ +| +$/g,''); if(p){ var up=p.toUpperCase();
+      if(PAIS_NOMBRE[up]) c.pais=up; else { for(k in PAIS_NOMBRE){ if(campNorm(PAIS_NOMBRE[k])===campNorm(p)) c.pais=k; } } }
+    /* puesto(s) */
+    (q.puesto||'').split(',').forEach(function(x){ var v=CAMP_PUESTOS[campNorm(x)]; if(v&&c.puestos.indexOf(v)<0) c.puestos.push(v); });
+    /* zona / filiales */
+    c.zona=campNorm(q.zona||'');
+    (q.filiales||q.filial||'').split(',').forEach(function(x){ x=campNorm(x).replace(/^igi /,''); if(x) c.fil.push(x); });
+    if(!c.pais&&c.zona){ for(k in CAMP_ZONAS){ if(CAMP_ZONAS[k][c.zona]){ c.pais=k; break; } } }
+    c.limita=!!(c.pais&&(c.zona||c.fil.length));
+    c.activo=!!(c.pais||c.puestos.length||c.limita);
+    ['pais','puesto','zona','filiales'].forEach(function(n){ if(q[n]) c.raw[n]=campLimpio(q[n],60); });
+    /* UTM: los de la URL mandan; si no hay, se recuperan los de la sesión (por si navegó y volvió) */
+    var hay=false; CAMP_UTM_KEYS.forEach(function(n){ if(q[n]){ c.utm[n]=campLimpio(q[n],100); hay=true; } });
+    var SK='igi_trabaja_origen';
+    try{
+      if(hay||c.activo){ sessionStorage.setItem(SK,JSON.stringify({utm:c.utm,raw:c.raw})); }
+      else { var st=JSON.parse(sessionStorage.getItem(SK)||'null'); if(st){ c.utm=st.utm||{}; c.raw=st.raw||{}; } }
+    }catch(e){}
+  }catch(e){}
+  return c;
+})();
+function campCoincide(f){
+  var ciu=campNorm(f.ciudad), nom=campNorm(f.n).replace(/^igi /,'');
+  if(CAMP.fil.length) return CAMP.fil.some(function(x){ return x===ciu||x===nom||('f'+x)===f.id||x===f.id; });
+  var z=(CAMP_ZONAS[CAMP.pais]||{})[CAMP.zona];
+  if(z) return z.some(function(x){ return x===ciu||x===nom; });
+  return !!CAMP.zona && campNorm(f.prov)===CAMP.zona;
+}
+/* Filiales a mostrar para un país. Si el filtro de campaña no encuentra ninguna (dato cambiado en el panel
+   o parámetro mal escrito) se muestran todas las del país: el formulario nunca queda vacío por la campaña. */
+function campLista(cod,lista){
+  if(!CAMP.limita||cod!==CAMP.pais) return lista;
+  var out=lista.filter(campCoincide);
+  return out.length?out:lista;
+}
+function campAviso(lista){
+  var box=document.getElementById('pos-camp'), lbl=document.getElementById('pos-pais-lbl'); if(!box) return;
+  if(!CAMP.activo||!(CAMP.puestos.length||CAMP.limita)){ box.style.display='none'; return; }
+  var partes=[];
+  if(CAMP.puestos.length) partes.push('<b>'+campEsc(CAMP.puestos.join(' · '))+'</b>');
+  if(CAMP.pais) partes.push('<b>'+campEsc(PAIS_NOMBRE[CAMP.pais]||CAMP.pais)+'</b>');
+  var txt='📌 Búsqueda activa: '+partes.join(' en ')+'.';
+  var filtradas=CAMP.limita && lista && lista.length && lista.length<(FILIALES[CAMP.pais]||[]).length;
+  if(filtradas){
+    var ns=lista.map(function(f){ return campEsc((''+f.n).replace(/^IGI\s+/i,'')); });
+    var lst=ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns[ns.length-1]:ns[0];
+    txt+=' Filiales de esta búsqueda: '+lst+'. Elegí la filial o las filiales donde te gustaría trabajar.';
+  }
+  if(lbl&&CAMP.limita) lbl.textContent='País y filial(es) * (elegí una o varias)';
+  box.innerHTML=txt; box.style.display='block';
+}
+function campPuestos(){
+  if(!CAMP.puestos.length) return;
+  document.querySelectorAll('#pos-areas label input').forEach(function(inp){
+    if(CAMP.puestos.indexOf(inp.value)<0) return;
+    inp.checked=true; var l=inp.closest('label'); if(l) l.classList.add('on');
+    if(inp.id==='pos-otro-chk'){ var t=document.getElementById('pos-otro-txt'); if(t) t.style.display='block'; }
+  });
+}
+/* Origen de la postulación: texto que se agrega al final del mensaje (lo ve RR.HH. en el panel) + campos sueltos. */
+function campOrigen(){
+  var campos={}, a=[], b=[], n;
+  for(n in CAMP.raw){ if(CAMP.raw[n]){ a.push(n+'='+CAMP.raw[n]); campos['camp_'+n]=CAMP.raw[n]; } }
+  CAMP_UTM_KEYS.forEach(function(k){ if(CAMP.utm[k]){ b.push(k+'='+CAMP.utm[k]); campos[k]=CAMP.utm[k]; } });
+  var txt=''; if(a.length||b.length){ txt='[Origen de la postulación] '+(a.length?'Enlace de campaña: '+a.join(' · '):'')+(a.length&&b.length?' | ':'')+(b.length?b.join(' · '):''); }
+  return {txt:txt.slice(0,900),campos:campos};
+}
+/* Conversión: SOLO cuando el servidor confirmó la recepción (ok + id). El evento de Meta se dispara
+   únicamente si el píxel está instalado en la página (window.fbq); si no, no hace nada. */
+function campConversion(j,areas,paises,nFil){ try{
+  if(!(j&&j.ok===true&&j.id)) return;
+  var p={pais:paises.join(','),puesto:areas.join(', ').slice(0,100),filiales:nFil};
+  if(CAMP.raw.zona) p.zona=CAMP.raw.zona;
+  CAMP_UTM_KEYS.forEach(function(k){ if(CAMP.utm[k]) p[k]=CAMP.utm[k]; });
+  if(typeof window.fbq==='function') window.fbq('trackCustom','JobApplication',p,{eventID:'postulacion-'+j.id});
+  if(window.igiTrack) window.igiTrack('job_application',p);
+}catch(e){} }
+/* Desplazamiento automático al formulario (solo con enlace de campaña o #postulacion). */
+var campTocado=false;
+function campScroll(){
+  var a=document.getElementById('postulacion'); if(!a||campTocado) return;
+  var hd=document.querySelector('header'), off=(hd?hd.offsetHeight:90)+14;
+  var y=Math.max(0,a.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-off);
+  var suave=true; try{ suave=!window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  try{ window.scrollTo({top:y,behavior:suave?'smooth':'auto'}); }catch(e){ window.scrollTo(0,y); }
+}
+(function(){
+  if(!(CAMP.activo||location.hash==='#postulacion')) return;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev,function(){ campTocado=true; },{passive:true}); });
+  campScroll();
+  window.addEventListener('load',function(){ setTimeout(campScroll,120); });
+})();
 function filialPorId(id){for(var c in FILIALES){var a=FILIALES[c]||[];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];}return null;}
 function filialPaisCod(id){for(var c in FILIALES){if((FILIALES[c]||[]).some(function(f){return f.id===id;}))return c;}return 'AR';}
 function renderPosFiliales(){
   var sel=document.getElementById('pos-pais'), cont=document.getElementById('pos-filiales'); if(!sel||!cont)return;
-  var cod=sel.value||'AR'; var lista=FILIALES[cod]||[];
+  var cod=sel.value||'AR'; var lista=campLista(cod,FILIALES[cod]||[]); campAviso(cod===CAMP.pais?lista:null);
   cont.innerHTML=lista.map(function(f){var ck=POS_SEL.has(f.id)?' checked':'';var px=f.prox?' (próx.)':'';
     return '<label><input type="checkbox" value="'+f.id+'"'+ck+' onchange="togglePosFilial(this)"> '+f.n+px+'</label>';}).join('')
     || '<span style="font-size:12.5px;color:#9aa1af">Sin filiales cargadas.</span>';
@@ -886,7 +1008,7 @@ function renderPosFiliales(){
 function togglePosFilial(inp){ if(inp.checked)POS_SEL.add(inp.value); else POS_SEL.delete(inp.value); renderPosChips(); }
 function renderPosChips(){
   var cont=document.getElementById('pos-chips'); if(!cont)return;
-  cont.innerHTML=[].slice.call(POS_SEL).map(function(id){var f=filialPorId(id); if(!f)return ''; var cod=filialPaisCod(id);
+  cont.innerHTML=Array.from(POS_SEL).map(function(id){var f=filialPorId(id); if(!f)return ''; var cod=filialPaisCod(id);
     return '<span class="pos-chip">'+f.n+' · '+(PAIS_NOMBRE[cod]||'')+' <span class="x" onclick="quitarPosFilial(\''+id+'\')">✕</span></span>';}).join('');
 }
 function quitarPosFilial(id){ POS_SEL.delete(id); var box=document.querySelector('#pos-filiales input[value="'+id+'"]'); if(box)box.checked=false; renderPosChips(); }
@@ -894,11 +1016,12 @@ function resetPostulacion(){ try{
   ['pos-nom','pos-email','pos-tel','pos-link','pos-msg','pos-otro-txt','pos-cv'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   document.querySelectorAll('#pos-areas input:checked').forEach(function(i){i.checked=false;var l=i.closest('label');if(l)l.classList.remove('on');});
   var ot=document.getElementById('pos-otro-txt'); if(ot)ot.style.display='none';
-  POS_SEL.clear(); renderPosFiliales(); renderPosChips(); var c=document.getElementById('pos-consent'); if(c)c.checked=false;
+  POS_SEL.clear(); renderPosFiliales(); renderPosChips(); var c=document.getElementById('pos-consent'); if(c)c.checked=false; campPuestos();
 }catch(e){} }
 function initTrabaja(){
   var sel=document.getElementById('pos-pais'); if(!sel)return;
   var orden=['AR','PY','BO','CL','CO','UY','BR'];
+  if(CAMP.limita) orden=[CAMP.pais];
   sel.innerHTML=orden.map(function(c){return '<option value="'+c+'">'+(PAIS_NOMBRE[c]||c)+'</option>';}).join('');
   sel.onchange=function(){ posPaisTouched=true; renderPosFiliales(); };
   document.querySelectorAll('#pos-areas label input').forEach(function(inp){
@@ -906,7 +1029,9 @@ function initTrabaja(){
       if(inp.id==='pos-otro-chk'){ var t=document.getElementById('pos-otro-txt'); if(t) t.style.display=inp.checked?'block':'none'; } });
   });
   var pref='AR'; try{ pref=localStorage.getItem('igi_pais')||'AR'; }catch(e){}
+  if(CAMP.pais) pref=CAMP.pais;
   if(!posPaisTouched) sel.value=pref;
+  campPuestos();
   renderPosFiliales();
 }
 function enviarPostulacion(e){
@@ -926,24 +1051,29 @@ function enviarPostulacion(e){
   if(!POS_SEL.size) return fail('Elegí al menos una filial.');
   if(!document.getElementById('pos-consent').checked) return fail('Necesitamos tu consentimiento para tratar tus datos.');
   if(err)err.style.display='none';
-  var filObjs=[].slice.call(POS_SEL).map(function(id){var f=filialPorId(id);var c=filialPaisCod(id);return {ciudad:(f?f.ciudad:''),pais:(PAIS_NOMBRE[c]||'')};});
-  var fils=[].slice.call(POS_SEL).map(function(id){var f=filialPorId(id);var c=filialPaisCod(id);return (f?f.n:id)+' ('+(PAIS_NOMBRE[c]||'')+')';});
+  var filObjs=Array.from(POS_SEL).map(function(id){var f=filialPorId(id);var c=filialPaisCod(id);return {ciudad:(f?f.ciudad:''),pais:(PAIS_NOMBRE[c]||'')};});
+  var fils=Array.from(POS_SEL).map(function(id){var f=filialPorId(id);var c=filialPaisCod(id);return (f?f.n:id)+' ('+(PAIS_NOMBRE[c]||'')+')';});
   var btn=e.target.querySelector('button[type=submit]');
   var fd=new FormData();
   fd.append('nombre',nom); fd.append('email',email); fd.append('telefono',tel);
-  fd.append('linkedin',link); fd.append('mensaje',msg);
+  var orig=campOrigen(), msgEnv=msg;
+  if(orig.txt){ msgEnv=(msg?msg.slice(0,3990-orig.txt.length)+'\n\n':'')+orig.txt; }
+  fd.append('linkedin',link); fd.append('mensaje',msgEnv);
+  for(var ck in orig.campos){ fd.append(ck,orig.campos[ck]); }
+  var paisesSel=[]; Array.from(POS_SEL).forEach(function(id){ var pc=filialPaisCod(id); if(paisesSel.indexOf(pc)<0) paisesSel.push(pc); });
+  var nFilSel=POS_SEL.size;
   fd.append('areas',JSON.stringify(areas)); fd.append('filiales',JSON.stringify(filObjs)); fd.append('filiales_nombres',JSON.stringify(fils)); fd.append('_hp','');
   var cvInput=document.getElementById('pos-cv'); if(cvInput && cvInput.files && cvInput.files[0]) fd.append('cv', cvInput.files[0]);
   if(btn){ btn.disabled=true; btn.dataset.t=btn.textContent; btn.textContent='Enviando…'; }
   fetch(POSTULACIONES_ENDPOINT,{method:'POST',body:fd})
     .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||j.error) throw (j.error||'Error'); return j; }); })
-    .then(function(){ document.getElementById('pos-okmsg').style.display='block'; resetPostulacion();
+    .then(function(j){ campConversion(j,areas,paisesSel,nFilSel); document.getElementById('pos-okmsg').style.display='block'; resetPostulacion();
       if(btn){ btn.disabled=false; btn.textContent=btn.dataset.t; } document.getElementById('pos-okmsg').scrollIntoView({block:'center',behavior:'smooth'}); })
     .catch(function(){ if(btn){ btn.disabled=false; btn.textContent=btn.dataset.t; } fail('No pudimos enviar tu postulación. Reintentá en un momento.'); });
 }
 fetch('https://panel.igionline.com.ar/api/api.php?r=filiales',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
   if(Array.isArray(d)){ var N={AR:[],PY:[],BO:[],CL:[],CO:[],UY:[],BR:[]};
-    d.forEach(function(f){ if(!(f.activo==1||f.activo==='1'))return; var c=P2C[f.pais]||'AR'; (N[c]=N[c]||[]).push({id:'f'+f.id,n:f.nombre,ciudad:f.ciudad,prox:(f.proximamente==1||f.proximamente==='1')}); });
+    d.forEach(function(f){ if(!(f.activo==1||f.activo==='1'))return; var c=P2C[f.pais]||'AR'; (N[c]=N[c]||[]).push({id:'f'+f.id,n:f.nombre,ciudad:f.ciudad,prov:f.provincia,prox:(f.proximamente==1||f.proximamente==='1')}); });
     FILIALES=N; }
   initTrabaja();
 }).catch(function(){ initTrabaja(); });
