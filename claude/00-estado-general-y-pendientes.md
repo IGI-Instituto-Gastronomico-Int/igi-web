@@ -43,8 +43,28 @@
     bloques; el enlazado interno puede seguir tocando los párrafos. No cambiar
     su fecha editorial por estos CTA. Es una prueba en una sola nota: no
     replicar en otras sin autorización.
+12. `trabaja/index.html` lleva el píxel de Meta `1881684466482765` (IGI Web -
+    Reclutamiento Paraguay) detrás de un aviso de consentimiento (2026-12-15).
+    No regenerar esa página desde plantilla sin conservar ese bloque, el
+    `Array.from(POS_SEL)` y los parámetros de campaña. El píxel se carga solo
+    si la persona acepta; no agregar `fbevents.js`, `<noscript>` de Meta ni
+    llamadas a `fbq` fuera de `igiAds`. A Meta no va ningún dato del
+    postulante: no pasar datos en `fbq('init')`, no quitar
+    `autoConfig=false`, no sumar parámetros de texto libre a `JobApplication`.
+    No copiar el píxel a otras páginas sin autorización.
 
 ## Resumen de corridas
+
+### 2026-12-15 — Píxel de Meta con consentimiento en /trabaja/ (sesión interactiva)
+
+Un solo archivo: `trabaja/index.html`. El píxel se carga únicamente si la
+persona acepta el aviso (elección guardada 12 meses en `localStorage`,
+clave `igi_consent_ads`; enlace «Preferencias de publicidad» en el pie).
+`JobApplication` se envía solo con la confirmación del servidor (`ok` +
+`id`), una vez por postulación, con país, puesto (lista cerrada), zona y
+cantidad de filiales. GA4 (`postulacion`, `job_application`) y los UTM no
+cambiaron; evento nuevo de GA4: `ads_consent`. Probado con la librería real
+de Meta en local y en vivo (56 pruebas, 0 fallidas).
 
 ### 2026-12-14 — 3 notas nuevas + 2 ampliaciones + enlazado interno
 
