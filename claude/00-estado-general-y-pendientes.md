@@ -50,7 +50,9 @@
     si la persona acepta; no agregar `fbevents.js`, `<noscript>` de Meta ni
     llamadas a `fbq` fuera de `igiAds`. A Meta no va ningún dato del
     postulante: no pasar datos en `fbq('init')`, no quitar
-    `autoConfig=false`, no sumar parámetros de texto libre a `JobApplication`.
+    `autoConfig=false`, no sumar parámetros de texto libre a `JobApplication`
+    ni a `SubmitApplication` (evento estándar, sumado el 2026-12-15: sale en
+    el mismo momento y con el mismo candado que `JobApplication`).
     No copiar el píxel a otras páginas sin autorización.
 
 ## Resumen de corridas

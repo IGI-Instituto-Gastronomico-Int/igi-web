@@ -732,8 +732,9 @@ footer a:hover{color:var(--naranja)}
    - Sin aceptación explícita no se carga nada de Meta: ni el script, ni cookies, ni llamadas.
    - A Meta nunca van datos del postulante: sin coincidencias avanzadas, sin eventos automáticos
      (autoConfig=false) y con parámetros de lista cerrada (país, puesto, zona, cantidad de filiales).
-   - JobApplication lo pide campConversion() únicamente con la confirmación del servidor (ok + id)
-     y se envía una sola vez por postulación.
+   - SubmitApplication (estándar) y JobApplication (personalizado) los pide campConversion() únicamente con la
+     confirmación del servidor (ok + id) y se envían una sola vez por postulación. Nunca al cargar la página,
+     al tocar "Enviar" ni ante un error.
    - No toca GA4 ni Clarity. */
 (function(){
   var PIXEL_ID='1881684466482765', CK='igi_consent_ads', SK='igi_ja_sent', PK='igi_ja_pend', DIAS=365;
@@ -780,7 +781,10 @@ footer a:hover{color:var(--naranja)}
     id=''+id; var ya=sGet('sessionStorage',SK); if(!Array.isArray(ya)) ya=[];
     if(enviados[id]||ya.indexOf(id)>=0) return false;           /* ya enviado: no se duplica */
     enviados[id]=1; ya.push(id); sSet('sessionStorage',SK,ya.slice(-50));
-    window.fbq('trackCustom','JobApplication',p,{eventID:'postulacion-'+id});
+    /* Mismo momento, mismos datos y mismo candado para los dos eventos: una sola vez por postulación aceptada.
+       SubmitApplication = evento estándar de Meta (para optimizar campañas); JobApplication = el personalizado que ya existía. */
+    try{ window.fbq('track','SubmitApplication',p,{eventID:'postulacion-'+id}); }catch(e){}
+    try{ window.fbq('trackCustom','JobApplication',p,{eventID:'postulacion-'+id}); }catch(e){}
     return true; }
   /* La llama campConversion() cuando el servidor confirmó la recepción. */
   function postulacion(id,datos){
@@ -1091,7 +1095,7 @@ function campOrigen(){
   return {txt:txt.slice(0,900),campos:campos};
 }
 /* Conversión: SOLO cuando el servidor confirmó la recepción (ok + id).
-   - Meta (JobApplication): lo envía igiAds.postulacion() si hay consentimiento publicitario, una sola vez por
+   - Meta (SubmitApplication + JobApplication): los envía igiAds.postulacion() si hay consentimiento publicitario, una sola vez por
      postulación y únicamente con valores de lista cerrada (país, puesto, zona, cantidad de filiales). Sin UTM,
      sin texto libre y sin ningún dato de la persona.
    - GA4 (job_application): igual que antes, con los UTM. */
