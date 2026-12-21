@@ -1,6 +1,6 @@
 # Banco de fotos del blog — reserva SIN USAR
 
-> Estado al 2026-12-14: 16 fotos sin usar, 44 usadas (ver tabla).
+> Estado al 2026-12-21: 13 fotos sin usar, 47 usadas (ver tabla).
 
 Fotos propias de IGI, procesadas para usarse como **imagen héroe** de las notas del blog.
 Armado el **2026-09-02** desde los bancos de Dropbox del titular.
@@ -57,14 +57,14 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `pasteleria-manga-torta-01` | Alumna decorando una torta con manga | USADA en `cuanto-gana-pastelero-colombia` (2026-10-26) |
 | `pasteleria-tortas-clase-01` | Clase de tortas con el grupo alrededor de la mesada | USADA en `tecnico-laboral-panaderia-pasteleria-colombia-que-es` (2026-10-12) |
 | `pasteleria-naked-cake-01` | Naked cake decorada con flores | **SIN USAR** |
-| `pasteleria-manga-detalle-01` | Detalle de manos trabajando con manga pastelera | **SIN USAR** |
+| `pasteleria-manga-detalle-01` | Detalle de manos trabajando con manga pastelera | USADA en `cuanto-gana-pastelero-bolivia` (2026-12-21) |
 | `pasteleria-batido-crema-01` | Batido de crema con batidor de alambre | USADA en `cremas-base-pasteleria-guia` (2026-10-12) |
 | `pasteleria-torta-decorada-01` | Torta decorada con merengues de colores | USADA en `merengues-frances-italiano-suizo` (2026-10-26) |
 | `pasteleria-torta-artistica-01` | Torta artística terminada con decoración modelada | USADA en `diseno-de-tortas-bolivia-que-se-aprende` (2026-12-07) |
 | `pasteleria-soplete-01` | Postre en copa terminado con soplete | USADA en `puntos-del-almibar-azucar-caramelo` (2026-11-16) |
 | `postres-en-vaso-01` | Postres en vaso con frutos rojos | USADA en `gelatina-agar-pectina-gelificantes-pasteleria` (2026-11-23) |
 | `pasteleria-manga-vasitos-01` | Armado de postres individuales con manga | **SIN USAR** |
-| `pasteleria-cupcakes-01` | Alumna decorando cupcakes | **SIN USAR** |
+| `pasteleria-cupcakes-01` | Alumna decorando cupcakes | USADA en `abc-pastelero-colombia-que-se-aprende` (2026-12-21) |
 | `pasteleria-petit-fours-01` | Chef con bandeja de petit fours | USADA en `chocolateria-profesional-que-se-aprende` (2026-09-07) |
 | `pasteleria-vitrina-01` | Pastelera junto a una vitrina de tortas | USADA en `cuanto-gana-pastelero-paraguay` (2026-09-28) |
 | `pasteleria-tarta-alumna-01` | Alumna apoyada en la mesada junto a su tarta | USADA en `cuanto-dura-carrera-pastelero` (2026-12-14) |
@@ -80,7 +80,7 @@ Fuente: bancos de Dropbox del titular (`Banco imágenes propio`, `Banco 2025`, `
 | `panaderia-bandeja-panes-01` | Bandeja de panes y bollos terminados | USADA en `cuanto-gana-panadero-paraguay` (2026-11-16) |
 | `panaderia-amasado-manos-01` | Detalle de manos amasando sobre la mesada | USADA en `tipos-de-harina-000-0000-diferencias` (2026-11-30) |
 | `panaderia-bollos-clase-01` | Clase de panadería armando bollos | USADA en `levadura-fresca-seca-instantanea-fermentacion-pan` (2026-12-07) |
-| `panaderia-horno-industrial-01` | Horno industrial en uso durante la clase | **SIN USAR** |
+| `panaderia-horno-industrial-01` | Horno industrial en uso durante la clase | USADA en `temperaturas-del-horno-guia-horneado` (2026-12-21) |
 | `panaderia-horno-facturas-01` | Chef sacando una bandeja de facturas del horno | USADA en `cuanto-gana-panadero-argentina` (2026-10-05) |
 
 ## Bartender / coctelería (1)

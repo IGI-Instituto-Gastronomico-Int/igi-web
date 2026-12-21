@@ -57,6 +57,102 @@
 
 ## Resumen de corridas
 
+### 2026-12-21 — 3 notas nuevas + 2 ampliaciones + enlazado interno
+
+Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
+21/11 a 20/12/2026, limit 210 de 353 rutas; se ejecuta con
+execute_zapier_write_action aunque sólo lee). Blog en el top 210:
+metodos-de-coccion 540, salsas-madre 408, cuanto-gana-mozo-AR 250,
+que-estudiar-chef 185, cuanto-gana-panadero-AR 169, cuanto-gana-chef-AR 157,
+/blog/ 155, diferencias 151, cuanto-cuesta-AR 142, cortes 133, barista-AR 123,
+calcular-costo 118, mise-en-place 107, pastelero-AR 89, fondos 89,
+bartender-AR 86, cremas 83, cuanto-cuesta-CO 81, laminadas 79, brigada 77,
+cuanto-dura-chef 76, alfajor 69, chef-CO 65, masas-basicas 61, merengues 60,
+cuanto-cuesta-PY 58, que-estudiar-pastelero 56, ayudante-AR 54, bogota 52.
+Evento blog_cta_click: 54 en 30 días (whatsapp_click 3.356, generate_lead
+373, postulacion 950, job_application 771, ads_consent 1.141). Fichas: /ar/
+11.116, home 4.289, /trabaja/ 3.554, /py/ 1.417, chef-internacional AR 839,
+barista AR 508, abc-chef AR 451, pastelero-int AR 394, abc-pastelero AR 377,
+/cl/ 290, bartender AR 285, cocineritos AR 279, /co/ 278, maestro-pastelero
+AR 264, mozo-maitre AR 209, /bo/ 202, catering AR 186, abc-panadero AR 178,
+/br/ 141, /uy/ 134; barista BO 54, abc-pastelero CO 17, mozo-maitre PY 18;
+filiales: mar-del-plata 219, quilmes 217, la-plata 187, pilar 175,
+bahia-blanca 173. Datos en el scratchpad de la sesión (ga4_2026-12-21.txt),
+no en el repo.
+
+Nota sobre la consigna: `cuanto-cuesta-estudiar-gastronomia-argentina` ya
+tiene ~2.950 palabras (142 vistas), así que se ampliaron dos notas cortas con
+intención de búsqueda: `certificacion-academica-universitaria-uflo-igi` (524
+palabras, 19 vistas; la de más tráfico entre las cortas) y
+`curso-mozo-camarera-maitre-servicio-profesional` (448; ficha Mozo/Maître AR
+209 vistas). País de la semana: rotación Bolivia + Colombia (la consigna sigue
+diciendo «Colombia cero notas»: ya tiene 9). Brasil sigue en portugués con
+filiales «em breve»: sin nota BR. Chile y Uruguay sin fichas: nada. La nota de
+intención es `cuanto-gana-pastelero-bolivia`, que completa la serie «cuánto
+gana un pastelero» en los cuatro países con oferta.
+
+Investigación: los 5 agentes de búsqueda no pudieron abrir ninguna página
+externa (hosts no permitidos por la red de la sesión); todos los datos se
+tomaron de los extractos indexados de los buscadores, con doble fuente cuando
+hubo, y se dijo en la nota de fuentes de cada una. Se descartaron: SMN Bolivia
+2023 (sin fuente en extracto), WorldSalaries, «capitán de mozos» y «adicional
+por idioma» del CCT 389/04 (no aparecen), CAA art. 726 (texto no verificado),
+precio gremial de tortas en Colombia, SMN Bolivia 2027 (sin decreto). El
+salario mínimo colombiano 2027 ($1.927.746 + $294.254) se publicó como
+acuerdo anunciado el 15/12 pendiente de decreto. El dólar oficial boliviano ya
+no es 6,96: se usó ≈11,74 (BCB/Red Uno) y se aclaró en la nota.
+
+Publicado (cuerpo real dentro de `<article class="prose">`; generador propio en
+el scratchpad, misma estructura que las notas del 2026-12-14):
+- `blog/cuanto-gana-pastelero-bolivia/` — 3.594 palabras, es-BO (tz −04:00),
+  CTA `/bo/programas/pastelero.html` + `diseno-tortas.html` + `/bo/#contacto`.
+  Foto `pasteleria-manga-detalle-01`. Tabla de 6 referencias por fuente,
+  ejemplo de liquidación propio, LGT, dólares, mercado, fechas, altura,
+  emprender, comparación AR/PY/CO; 8 FAQ, 46 fuentes; enlazada desde 15 notas.
+- `blog/abc-pastelero-colombia-que-se-aprende/` — 3.329 palabras, es-CO (tz
+  −05:00), CTA `/co/programas/abc-pastelero.html` + `tecnico-pastelero.html` +
+  `/co/#contacto`. Foto `pasteleria-cupcakes-01`. Tablas de ficha, 8 bloques y
+  ABC vs Técnico Laboral; marco legal, altura, vender desde casa, mercado,
+  fechas, sueldos; 8 FAQ, 52 fuentes; enlazada desde 14 notas.
+- `blog/temperaturas-del-horno-guia-horneado/` — 3.920 palabras, es-AR, CTA
+  `/ar/programas/abc-panadero.html` + `pastelero-internacional.html` +
+  `/ar/#contacto`. Foto `panaderia-horno-industrial-01`. Tablas de escala
+  (°C/°F/gas mark), pan, pastelería, hornos profesionales y errores; 8 FAQ, 62
+  fuentes; enlazada desde 22 notas.
+
+Ampliadas: `certificacion-academica-universitaria-uflo-igi` 524 → 2.382 (tabla
+de tres documentos, Ley 24.521, extensión universitaria, UFLO según CONEAU,
+Leyes 26.206/26.058, Registro de Graduados, apostilla, Ley 24.240; autoría
+Christian Martinez y fecha 2026-08-24 mantenidas; FAQPage y Fuentes nuevas; 7
+FAQ, 20 fuentes; CTA a ficha + `/certificados/` + `/ar/#contacto`) y
+`curso-mozo-camarera-maitre-servicio-profesional` 448 → 2.932 (dos niveles con
+fichas PY y AR, 5 estilos de servicio, protocolo, vinos, comanda, normas AR y
+PY, maître según RAE y CCT 389/04, mesas por mozo, tabla de sueldos PY/AR,
+demanda Sinafocal/INE/Senatur/FEHGRA, carrera; lang es-PY y autoría mantenidas;
+FAQPage y Fuentes nuevas; 8 FAQ, 43 fuentes; CTA suma `/py/asuncion.html`).
+
+Enlazado: párrafo contextual nuevo antes de la FAQ en 53 notas existentes
+(incluidas las 6 con tráfico histórico: metodos-de-coccion, diferencias,
+que-estudiar-chef, mise-en-place, brigada y cuanto-cuesta-AR, más salsas-madre
+y cuanto-gana-panadero-AR). Desde las notas con tráfico se enlazaron además
+notas sin tráfico del mismo cluster: como-controlar-fuego-temperatura-parrilla,
+primer-segundo-ano-chef-internacional, abc-pastelero-curso-inicial-pasteleria,
+catering-eventos, que-hace-chef-privado. `cuanto-gana-pizzero-argentina` no se
+tocó (regla 11). Entrantes: horno 22, pastelero-BO 15, ABC pastelero CO 14,
+certificación UFLO 22, mozo/maître 19. dateModified y modified_time
+actualizados en las 55 notas tocadas.
+
+Índice, feed y sitemap actualizados (3 tarjetas/ítems arriba; sitemap con 311
+URLs y `lastmod` 2026-12-21 en el índice y en las 58 notas nuevas o tocadas;
+XML validado). Banco de fotos: 13 sin usar (sin fotos de barista, bartender,
+parrilla, mozo, chocolate ni café). Verificación: JSON-LD válido en las 58
+notas tocadas, un h1, descriptions 158–164 caracteres en las 5 nuevas o
+ampliadas, todos los enlaces e imágenes internos existen, sin hashes de raíz,
+GA4+Clarity+blog_cta_click en las 5, render comprobado con Playwright (sin
+errores de consola salvo los hosts de analítica bloqueados por la red de la
+sesión; las 3 imágenes «rotas» del primer pase eran tarjetas lazy que cargan al
+hacer scroll). Las fotos del banco ya vienen en 1200/800 jpg+webp.
+
 ### 2026-12-15 — Píxel de Meta con consentimiento en /trabaja/ (sesión interactiva)
 
 Un solo archivo: `trabaja/index.html`. El píxel se carga únicamente si la
