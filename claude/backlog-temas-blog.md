@@ -10,7 +10,7 @@
 
 - 3 notas nuevas por semana, estructura de `blog/cuanto-gana-cocinero-paraguay/index.html`.
 - Sueldos, demanda o mercado: siempre con fuente enlazada y fecha. Sin fuente, no se afirma.
-- No duplicar slugs ni canibalizar notas existentes (hay 161 notas en `blog/` al 2026-12-21).
+- No duplicar slugs ni canibalizar notas existentes (hay 164 notas en `blog/` al 2026-12-28).
 - CTA final a la ficha real del programa (`/{pais}/programas/x.html`) + `/{pais}/#contacto`.
 
 ## Publicado
@@ -137,6 +137,13 @@ Ampliadas el 2026-12-14: `que-hace-bartender-profesional` (655 → 3.677 palabra
 Ampliadas el 2026-12-21: `certificacion-academica-universitaria-uflo-igi` (524 → 2.382 palabras) y
 `curso-mozo-camarera-maitre-servicio-profesional` (448 → 2.932 palabras).
 
+| 2026-12-28 | `cuanto-gana-barista-bolivia` | Profesión y Salida Laboral | BO (5.417 palabras) |
+| 2026-12-28 | `trabajar-en-cruceros-cocinero-pastelero` | Profesión y Salida Laboral | AR (5.966 palabras) |
+| 2026-12-28 | `metodos-de-conservacion-alimentos-guia` | Técnicas y Conocimiento | AR (5.635 palabras) |
+
+Ampliadas el 2026-12-28: `abc-panadero-curso-panificacion-inicial` (675 → 4.151 palabras) y
+`chef-internacional-es-para-vos` (461 → 3.442 palabras).
+
 Regla vigente desde 2026-09-07: toda nota nueva lleva al menos 1.300
 palabras de cuerpo real (la mediana histórica del blog era 491 y sólo las
 notas largas traen tráfico). Las 6 notas que rankean promedian 1.297.
@@ -157,7 +164,7 @@ Verificados contra los slugs existentes en `blog/`: ninguno se superpone.
 10. `master-gastronomia-igi-que-es-para-quien` — CTA: `/ar/programas/master-gastronomia.html`.
 11. ~~`chocolateria-profesional-que-se-aprende`~~ — PUBLICADA 2026-09-07 (CTA final a `/ar/programas/pastelero-internacional.html`; el Master en Pastelería es el único programa AR cuya ficha nombra chocolatería).
 12. `cocina-plant-based-tendencia-gastronomia` — Técnicas y Conocimiento, con fuentes de tendencias 2026. CTA: `/ar/programas/chef-internacional.html`.
-13. `turismo-gastronomico-salida-laboral` — Profesión y Salida Laboral. CTA: `/ar/programas/chef-internacional.html`.
+13. `turismo-gastronomico-salida-laboral` — Profesión y Salida Laboral. CTA: `/ar/programas/chef-internacional.html`. (El 2026-12-28 se publicó una salida laboral vecina fuera del orden del backlog: `trabajar-en-cruceros-cocinero-pastelero`, AR, 5.966 palabras; CLIA 37,3 M de pasajeros 2025, Icon of the Seas 425 cocineros, requisitos de Carnival/RCG/MSC/Disney, sueldos Cruise Hive 2026, MLC 2006 A2.3 y A1.4, OIT US$ 690, STCW en PNA/Dimar/Armada boliviana, visa C1/D, partners de reclutamiento; héroe `chef-retrato-cocina-01`; 8 FAQ, 55 fuentes; enlazada desde 17 notas.)
 14. ~~`cuanto-gana-mozo-camarero-argentina`~~ — PUBLICADA 2026-09-21 (mozo de salón y maître en nivel 6, comis nivel 3, mozo de mostrador nivel 2; propinas según Ley 27.802).
 15. `donde-estudiar-gastronomia-brasil-guarulhos-osasco` — filiales BR. CTA: `/br/programas/chef-internacional.html` + `/br/#contacto`.
 16. ~~`fondos-de-cocina-guia`~~ — PUBLICADA 2026-09-21.
@@ -189,6 +196,9 @@ Vistas GA4 de 30 días al 2026-09-13 entre paréntesis:
 Brasil: `br/` está en portugués (pt-BR) y la única filial listada dice "Em breve"; una nota en castellano no encaja. Si se quiere contenido BR, debería ser en portugués y con filial confirmada.
 
 ## Ideas sin priorizar
+
+- Serie «cuánto gana un barista» COMPLETA el 2026-12-28 con `cuanto-gana-barista-bolivia` (BO; ficha `/bo/programas/barista.html` 59 vistas/30 días, la más vista de Bolivia; D.S. 5516 Bs 3.300, Paylab gastronomía Bs 2.431–7.011, INE personal de servicio Bs 3.929 (2025), D.S. 5785 propinas 10 %, BCB Bs 11,74, café récord US$ 17,1 M e US$ 75/lb; héroe tomado de `prog-barista.jpg` de la raíz porque el banco no tenía fotos de café sin usar; 8 FAQ, 51 fuentes; enlazada desde 12 notas). Pendientes de la serie BO: `cuanto-gana-bartender-bolivia` (ficha 14 vistas), `cuanto-gana-panadero-bolivia` (ficha abc-panadero BO sin vistas en el top 250).
+- Técnica evergreen publicada el 2026-12-28: `metodos-de-conservacion-alimentos-guia` (AR; cluster de `metodos-de-coccion-guia`, 403 vistas; OMS 5–60 °C, USDA, Codex −18 °C, FDA aw y 3,3 °C, CAA 65 % Brix y art. 292, BEN ~100 casos de botulismo 2019–2025, UNEP 1.050 Mt; héroe `alumnos-emplatado-01`; 8 FAQ, 50 fuentes; enlazada desde 21 notas). Siguientes candidatas del cluster: `frituras-temperatura-aceite-rebozados`, `marinadas-adobos-salmueras`, `pescados-limpieza-coccion`.
 
 - Cronología InterIGI (faltan ediciones entre 2007 y 2019).
 - Guías por ciudad de Argentina con filial pero sin nota: ~~La Plata~~ (PUBLICADA 2026-12-07 como `donde-estudiar-gastronomia-la-plata`: /ar/la-plata.html tenía 208 vistas/30 días, 2.ª filial AR; Censo 2022 768.470 vía El Día, UNLP 123.134 estudiantes 2024 y 37.799 aspirantes 2026, origen 46/37/9/7 % vía El Día 12/2025, Diagonal 74 vía Infogastronómica, Meridiano V relevamiento 2025, Festival Gastronomía Italiana 9.ª ed. vía Canal 26, Sabores Bonaerenses 170 productores, CAME ocupación ~50 % nov. 2026, IAELaP −2,2 %, CAC locales vacíos +11,1 %, FEHGRA 84.000 empresas vía Hotelga 2026, CCT 389/04 nivel 3 $1.099.139 → ≈$1.187.400 y nivel 6 $1.292.026 → ≈$1.395.800 (estimaciones +8,03 % sin acta), SMVM $406.400 dic., 61 km argentina.gob.ar, tren Roca 72 min; tabla de 16 programas de la ficha; héroe `alumnos-verduras-01`; CTA `/ar/la-plata.html` + `chef-internacional.html` + `/ar/#contacto`; 8 FAQ, 29 fuentes; enlazada desde 9 notas). Siguen pendientes, por vistas de la ficha al 2026-12-06: Quilmes (222), Mar del Plata (190), Bahía Blanca (178), Merlo (157), Paraná (154), Pilar (148), Berazategui (142), Santa Fe (140), San Justo (139), Bariloche y Neuquén (133).

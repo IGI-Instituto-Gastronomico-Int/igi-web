@@ -57,6 +57,103 @@
 
 ## Resumen de corridas
 
+### 2026-12-28 — 3 notas nuevas + 2 ampliaciones + enlazado interno
+
+Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
+28/11 a 27/12/2026, limit 250; la acción exige `dateName`). Blog en el top
+250: metodos-de-coccion 403, salsas-madre 376, cuanto-gana-mozo-AR 229,
+cuanto-gana-panadero-AR 159, cuanto-gana-chef-AR 152, que-estudiar-chef 152,
+/blog/ 136, cuanto-cuesta-AR 127, cortes 116, diferencias 115, calcular-costo
+104, barista-AR 99, mise-en-place 92, pastelero-AR 85, cremas 83, fondos 79,
+ayudante-AR 78, harinas 74, cuanto-cuesta-CO 72, bartender-AR 72,
+cuanto-dura-chef 71, masas-basicas 70, laminadas 67, brigada 64, merengues 60,
+alfajor 59, chef-CO 58. Evento blog_cta_click: 41 en 30 días (blog_cta_view
+11, whatsapp_click 3.077, generate_lead 344, postulacion 1.076,
+job_application 921, ads_consent 1.339). Fichas: /ar/ 10.154, /trabaja/ 4.066,
+home 3.777, /py/ 1.182, chef-internacional AR 759, barista AR 526, abc-chef AR
+425, pastelero-int AR 374, abc-pastelero AR 335, /co/ 307, bartender AR 278,
+/cl/ 274, cocineritos AR 253, maestro-pastelero AR 241, /bo/ 237, /br/ 136,
+/uy/ 124; barista BO 59 (la ficha más vista de Bolivia), chef BO 30,
+tecnico-superior BO 19, bartender BO 14; abc-panadero PY 15, chef PY 51.
+Filiales: mar-del-plata y quilmes 190, pilar y posadas 157, la-plata 154.
+
+Nota sobre la consigna: `cuanto-cuesta-estudiar-gastronomia-argentina` ya
+tiene ~3.060 palabras (127 vistas), así que se ampliaron dos notas cortas con
+intención de búsqueda y ficha con tráfico: `abc-panadero-curso-panificacion-
+inicial` (675 palabras, 9 vistas; es-PY, fichas ABC Panadero PY 15 y AR 156) y
+`chef-internacional-es-para-vos` (461 palabras, 6 vistas; es-PY, ficha Chef
+Internacional AR 759, la más vista del sitio, y PY 51). Ambas conservan lang
+es-PY, autoría «Equipo Académico IGI», fecha de publicación 2026-08-24 y héroe;
+CTA a /py/ con enlaces inline a las fichas AR y BO. País de la semana: Bolivia
+(rotación tras CO+BO el 12-21). Brasil sigue en portugués con filiales «em
+breve»: sin nota BR. Chile y Uruguay sin fichas: nada. La nota de intención es
+`trabajar-en-cruceros-cocinero-pastelero` (salida laboral + sueldos; la de
+chef-AR ya mencionaba cruceros 14 veces sin guía propia).
+
+Investigación: los 4 agentes de búsqueda no pudieron abrir ninguna página
+externa (hosts no permitidos por la red de la sesión); todos los datos se
+tomaron de los extractos indexados de los buscadores, con doble fuente cuando
+hubo, y se dijo en la nota de fuentes de cada una. Se descartaron: Paylab
+«barista» Bolivia (no existe la página; se usó la categoría gastronomía y
+hostelería), aviso CazVid de barista a US$ 2.500–3.500 (atípico), «30 %»
+nocturno Bolivia (no aparece; se publicó 25–50 %), cifra de nitrito del CAA
+art. 323 bis (no verificada; se citó la UE), art. 726 del CAA (no verificado;
+se citó 725 tris), FEHGRA «600.000 trabajadores» (sin fuente), participación
+latinoamericana en tripulaciones (sin fuente), confirmación del Consejo de
+Administración OIT del mínimo US$ 690 (se publicó como acuerdo del subcomité).
+
+Publicado (cuerpo real dentro de `<article class="prose">`; generador en el
+scratchpad de la sesión, misma estructura que las notas del 2026-12-21):
+- `blog/cuanto-gana-barista-bolivia/` — 5.417 palabras, es-BO (tz −04:00),
+  CTA `/bo/programas/barista.html` + `bartender.html` + `/bo/#contacto`. Héroe
+  recortado de `prog-barista.jpg` (raíz del repo, no usado como héroe por otra
+  nota): el banco `_banco` no tenía fotos de café ni barista sin usar. Tablas
+  de referencias por fuente, LGT, liquidación y región; 8 FAQ, 51 fuentes;
+  enlazada desde 12 notas. Completa la serie barista en AR/PY/CO/BO.
+- `blog/trabajar-en-cruceros-cocinero-pastelero/` — 5.966 palabras, es-AR,
+  CTA `/ar/programas/chef-internacional.html` + `pastelero-internacional.html`
+  + `/ar/#contacto`. Foto `chef-retrato-cocina-01`. Tablas de requisitos por
+  naviera y de sueldos publicados; MLC 2006, STCW por país, visa C1/D,
+  partners de reclutamiento y estafas; 8 FAQ, 55 fuentes; enlazada desde 17.
+- `blog/metodos-de-conservacion-alimentos-guia/` — 5.635 palabras, es-AR, CTA
+  `/ar/programas/chef-internacional.html` + `pastelero-internacional.html` +
+  `/ar/#contacto`. Foto `alumnos-emplatado-01`. Tabla de 13 métodos; frío,
+  calor, botulismo, aw, sal, humo, ácido, azúcar, confit, vacío, sous-vide,
+  historia, rotulado, desperdicio, errores; 8 FAQ, 50 fuentes; enlazada desde 21.
+
+Ampliadas: `abc-panadero-curso-panificacion-inicial` 675 → 4.151 (tabla de 8
+bloques, porcentaje panadero con hidrataciones, fermentación y horno, mercado
+PY y AR con CCR/Infonegocios/FAIPA/CIPAN/BCBA, escalas Res. MTESS 670/2026 y
+CCT 478/06 enero 2027, CAA art. 21/725 tris/155 tris, Ley 27.642; FAQPage y
+Fuentes nuevas; 8 FAQ, 29 fuentes; CTA suma `/py/programas/pastelero.html`) y
+`chef-internacional-es-para-vos` 461 → 3.442 (tabla del plan de 22 materias
+por área, clases y horarios, costos, mercado PY con Sinafocal/IP/MarketData/
+ABC/La Nación y AR con FEHGRA/EPH/EMAE/Ente de Turismo CABA, sueldos PY y CCT
+389/04, tabla de alternativas, checklist; FAQPage y Fuentes nuevas; 8 FAQ, 17
+fuentes; CTA suma `/py/programas/abc-chef.html`).
+
+Enlazado: párrafo contextual nuevo antes de la FAQ en 53 notas existentes
+(incluidas las 6 con tráfico histórico: metodos-de-coccion, diferencias ya
+enlazaba, que-estudiar-chef, mise-en-place, brigada y cuanto-cuesta-AR, más
+salsas-madre, cuanto-gana-chef-AR, cuanto-gana-mozo no tocada por falta de
+cluster). Desde las notas con tráfico se enlazaron además notas sin tráfico
+del mismo cluster: arroces-y-risotto, curso-mozo-camarera-maitre,
+cocina-sostenible, estudiar-pasteleria-para-emprender. 8 notas ya enlazaban y
+se omitieron (idempotente). `cuanto-gana-pizzero-argentina` no se tocó (regla
+11). dateModified y modified_time actualizados en las 55 notas tocadas.
+
+Índice, feed y sitemap actualizados (3 tarjetas/ítems arriba; sitemap con 314
+URLs y `lastmod` 2026-12-28 en el índice y en las 58 notas nuevas o tocadas;
+XML validado). Banco de fotos: quedan 10 sin usar (alumnos-pizza, 3 de
+cocineritos, emplatado-flor, emplatado-gourmet, hamburguesa, panaderia-alumnos-
+panes, pasteleria-manga-vasitos, pasteleria-naked-cake); no hay fotos de
+barista, bartender, parrilla, mozo, chocolate ni café. Verificación: JSON-LD
+válido en las 58 notas tocadas, un h1, descriptions 159–164 caracteres en las
+5 nuevas o ampliadas, todos los enlaces e imágenes internos existen, sin hashes
+de raíz, GA4+Clarity+blog_cta_click en las 5, render comprobado con Playwright
+(0 imágenes rotas, 0 errores de consola salvo los hosts de analítica bloqueados
+por la red de la sesión).
+
 ### 2026-12-21 — 3 notas nuevas + 2 ampliaciones + enlazado interno
 
 Medición: CON ACCESO A GA4 (Zapier, runReport sobre properties/392456474,
